@@ -176,6 +176,61 @@
     border-radius:12px;padding:12px 16px;margin:10px 0 18px;font-size:13.5px}
   .keybox b{font-size:15px}
 
+  /* practice quiz (graded) */
+  .pq{max-width:660px;margin:0 auto}
+  .pq-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13.5px;color:var(--muted)}
+  .pq-top b{color:var(--p)}
+  .pq-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .pq-cat{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+  .pq-q{font-size:19px;font-weight:700;margin-bottom:16px;line-height:1.4}
+  .pq-opts{display:flex;flex-direction:column;gap:9px}
+  .pq-opt{text-align:left;background:#11142e;border:1.5px solid var(--line);color:var(--ink);padding:12px 15px;border-radius:11px;
+    cursor:pointer;font-size:15px;font-weight:600;transition:.13s}
+  .pq-opt:hover{border-color:#5560b5}
+  .pq-opt.correct{background:rgba(105,219,124,.18);border-color:var(--good);color:#d3ffe0}
+  .pq-opt.wrong{background:rgba(255,107,107,.16);border-color:var(--bad);color:#ffd6d6}
+  .pq-opt.disabled{cursor:default;opacity:.85}
+  .pq-explain{margin-top:14px;padding:12px 14px;background:rgba(116,192,252,.1);border:1px solid rgba(116,192,252,.3);
+    border-radius:11px;font-size:13.5px;display:none}
+  .pq-explain.show{display:block}
+  .pq-explain b{color:var(--s)}
+  .pq-foot{display:flex;justify-content:flex-end;margin-top:14px}
+  .pq-result{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px}
+  .pq-result .big{font-size:42px;font-weight:800;color:var(--p)}
+  .barwrap{height:8px;background:#11142e;border-radius:99px;overflow:hidden;margin:14px 0;border:1px solid var(--line)}
+  .barwrap>div{height:100%;background:linear-gradient(90deg,var(--k),var(--s));width:0;transition:width .3s}
+
+  /* anki / vocab */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .ankibtn{background:linear-gradient(135deg,var(--good),var(--a));color:#0f1226;border:none;padding:11px 18px;border-radius:11px;
+    font-size:14px;font-weight:700;cursor:pointer}
+  .ankibtn:hover{filter:brightness(1.08)}
+  .vtheme{margin:18px 0 8px;font-size:15px;font-weight:700;color:var(--p);display:flex;align-items:center;gap:8px}
+  .vrow{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 16px}
+  .vrow .vi-de{font-weight:600}.vrow .vi-vi{color:var(--muted);text-align:right;font-size:13.5px}
+  .vrow .r{display:contents}
+
+  /* speaking & writing */
+  .spk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+  .spk .teil{display:inline-block;font-size:11px;font-weight:700;color:#0f1226;background:var(--s);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+  .redem{background:#11142e;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px;line-height:1.85}
+  .redem b{color:var(--a)}
+  .letter{background:#0d1030;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.7;margin:10px 0}
+  .letter .part{color:var(--p);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-top:10px}
+  .check{display:flex;align-items:flex-start;gap:9px;margin:6px 0;font-size:14px;cursor:pointer}
+  .check input{margin-top:4px;width:16px;height:16px;accent-color:var(--good);flex:none}
+
+  /* test */
+  .tq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px}
+  .tq .qq{font-size:14.5px;font-weight:600;margin-bottom:6px}
+  .tq .rf{display:flex;gap:10px;margin-top:6px}
+  .tq .rf button{flex:1;background:#11142e;border:1.5px solid var(--line);color:var(--ink);padding:7px;border-radius:9px;cursor:pointer;font-weight:600}
+  .tq .rf button.sel{border-color:var(--s)}
+  .reveal-btn{background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;margin:6px 0}
+  .ans{display:none;margin-top:8px;font-size:13.5px;color:var(--good)}
+  .ans.show{display:block}
+
   /* modal */
   .node .hint-open{position:absolute;bottom:10px;right:14px;font-size:11.5px;color:var(--muted);opacity:.8}
   #overlay{position:fixed;inset:0;background:rgba(7,9,22,.72);backdrop-filter:blur(4px);z-index:200;
@@ -219,6 +274,11 @@
     <button data-tab="combine">🔀 Sơ đồ kết hợp</button>
     <button data-tab="prep">📐 Giới từ chi tiết</button>
     <button data-tab="builder">🧰 Ghép câu</button>
+    <button data-tab="practice">🎯 Luyện tập (chấm điểm)</button>
+    <button data-tab="tables">📋 Bảng tra cứu</button>
+    <button data-tab="vocab">🗂️ Từ vựng + Anki</button>
+    <button data-tab="speak">🗣️ Nói &amp; Viết</button>
+    <button data-tab="test">📝 Mini-test (format thi)</button>
     <button data-tab="errors">⚠️ 8 lỗi hay gặp</button>
     <button data-tab="plan">🗓️ Lịch ôn 7 ngày</button>
     <button data-tab="quiz">🎴 Tự kiểm tra</button>
@@ -552,6 +612,204 @@
     <div class="recall" style="margin-top:6px">💡 Mẹo dùng: chọn ngẫu nhiên vài từ, đọc to câu, rồi tự viết lại câu đó ra giấy mà không nhìn. Đó là active recall.</div>
   </section>
 
+  <!-- ============ PRACTICE (graded) ============ -->
+  <section class="panel" id="practice">
+    <h2 class="title">Luyện tập có chấm điểm</h2>
+    <p class="lead">Chọn đáp án → xem ngay đúng/sai + giải thích. Đây là bài <b>recall</b> (tự bật ra), khác với flashcard chỉ lật xem. Cố gắng trả lời trước khi đoán.</p>
+    <div class="pq">
+      <div class="pq-top"><span>Câu <b id="pqNum">1</b> / <span id="pqTotal">0</span></span><span>Điểm: <b id="pqScore">0</b></span></div>
+      <div id="pqBox"></div>
+    </div>
+  </section>
+
+  <!-- ============ TABLES ============ -->
+  <section class="panel" id="tables">
+    <h2 class="title">Bảng tra cứu — củng cố nền tảng</h2>
+    <p class="lead">Ba bảng quan trọng nhất cần thuộc để vững A1 và lên A2: động từ bất quy tắc, quy luật số nhiều, và động từ khuyết thiếu.</p>
+
+    <div class="flowcard">
+      <h3>① Động từ bất quy tắc A1 (Partizip II)</h3>
+      <p class="cap">Cột "er" = dạng chia ngôi 3 (nếu đổi nguyên âm). Màu cam = đi với <b>sein</b> trong Perfekt.</p>
+      <div class="svgwrap"><table class="full" id="tblIrr"></table></div>
+    </div>
+
+    <div class="flowcard">
+      <h3>② Số nhiều (Plural) — 5 nhóm quy luật</h3>
+      <p class="cap">Có quy luật chung nhưng nhiều ngoại lệ → vẫn nên học kèm danh từ.</p>
+      <table class="full" id="tblPlural"></table>
+    </div>
+
+    <div class="flowcard">
+      <h3>③ Modalverben — bảng chia 6 động từ khuyết thiếu</h3>
+      <p class="cap">Lưu ý: ngôi <b>ich</b> và <b>er/sie/es</b> giống nhau, KHÔNG có -e/-t.</p>
+      <div class="svgwrap"><table class="full" id="tblModal"></table></div>
+    </div>
+
+    <div class="flowcard">
+      <h3>④ Trường hợp đặc biệt &amp; bất quy tắc cần nhớ</h3>
+      <p class="cap">Những ngoại lệ A1 hay "bẫy" — học riêng để khỏi sai.</p>
+
+      <div class="lbl">a) n-Deklination — danh từ đực thêm -(e)n ở MỌI cách (trừ Nominativ)</div>
+      <table class="full">
+        <tr><th>Nominativ</th><th>Akkusativ / Dativ</th><th>Nghĩa</th></tr>
+        <tr><td class="de">der Herr</td><td class="de">den/dem <b>Herrn</b></td><td>ông, ngài</td></tr>
+        <tr><td class="de">der Name</td><td class="de">den/dem <b>Namen</b></td><td>tên</td></tr>
+        <tr><td class="de">der Junge</td><td class="de">den/dem <b>Jungen</b></td><td>cậu bé</td></tr>
+        <tr><td class="de">der Student</td><td class="de">den/dem <b>Studenten</b></td><td>sinh viên</td></tr>
+        <tr><td class="de">der Kollege</td><td class="de">den/dem <b>Kollegen</b></td><td>đồng nghiệp</td></tr>
+        <tr><td class="de">der Mensch</td><td class="de">den/dem <b>Menschen</b></td><td>con người</td></tr>
+      </table>
+      <div class="ex"><span class="de">Ich kenne <b class="hl-k">den Studenten</b>. · Ich helfe <b class="hl-d">dem Kollegen</b>.</span><span class="vi">Tôi biết sinh viên đó. · Tôi giúp đồng nghiệp.</span></div>
+
+      <div class="lbl">b) So sánh bất quy tắc</div>
+      <table class="full">
+        <tr><th>Gốc</th><th>Hơn (Komparativ)</th><th>Nhất (Superlativ)</th></tr>
+        <tr><td class="de">gut (tốt)</td><td class="de"><b>besser</b></td><td class="de">am <b>besten</b></td></tr>
+        <tr><td class="de">gern (thích)</td><td class="de"><b>lieber</b></td><td class="de">am <b>liebsten</b></td></tr>
+        <tr><td class="de">viel (nhiều)</td><td class="de"><b>mehr</b></td><td class="de">am <b>meisten</b></td></tr>
+        <tr><td class="de">hoch (cao)</td><td class="de"><b>höher</b></td><td class="de">am <b>höchsten</b></td></tr>
+      </table>
+
+      <div class="lbl">c) Quốc gia CÓ mạo từ (đa số quốc gia thì không)</div>
+      <div class="ex"><span class="de"><b>die</b> Schweiz · <b>die</b> Türkei · <b>die</b> USA (Pl.) · <b>der</b> Iran</span><span class="vi">→ in <b>die</b> Schweiz (đi tới) · aus <b>der</b> Türkei (đến từ)</span></div>
+
+      <div class="lbl">d) Cụm "nhà" đặc biệt</div>
+      <div class="ex"><span class="de">Ich gehe <b class="hl-v">nach Hause</b>. (đi về nhà) · Ich bin <b class="hl-d">zu Hause</b>. (ở nhà)</span></div>
+
+      <div class="lbl">e) Danh từ chỉ số nhiều / không có số nhiều</div>
+      <div class="ex"><span class="de">Luôn số nhiều: <b>die Eltern</b> (bố mẹ) · <b>die Leute</b> (người ta) · <b>die Geschwister</b> (anh chị em)</span><span class="vi">Không số nhiều: das Obst, das Gemüse, das Geld, die Milch</span></div>
+
+      <div class="lbl">f) Động từ "lệch" hay nhầm</div>
+      <div class="ex"><span class="de">mögen → ich <b class="hl-v">mag</b> · wissen → ich <b class="hl-v">weiß</b> · nehmen → er <b class="hl-v">nimmt</b> · möchten (chỉ chia hiện tại)</span></div>
+    </div>
+  </section>
+
+  <!-- ============ VOCAB + ANKI ============ -->
+  <section class="panel" id="vocab">
+    <h2 class="title">Từ vựng 12 Kapitel — theo Wortliste Netzwerk neu A1</h2>
+    <p class="lead">Bám theo Glossar chính thức của <b>Kursbuch + Übungsbuch</b> (Klett), sắp theo đúng 12 bài. Danh từ kèm mạo từ + số nhiều. Bấm nút để tải file nạp vào <b>Anki</b>.</p>
+    <div class="toolbar">
+      <button class="ankibtn" onclick="exportAnki()">⬇️ Tải file Anki (.txt)</button>
+      <span style="color:var(--muted);font-size:13px">Tổng: <b id="vCount">0</b> từ · Trong Anki: Import → chọn file → phân tách bằng Tab</span>
+    </div>
+    <div id="vocabList"></div>
+  </section>
+
+  <!-- ============ SPEAK & WRITE ============ -->
+  <section class="panel" id="speak">
+    <h2 class="title">Nói &amp; Viết — luyện output</h2>
+    <p class="lead">Phần tạo ra điểm khác biệt. Đọc to phần Nói mỗi ngày; viết theo mẫu thư và luôn kiểm tra đủ Leitpunkte (ý bắt buộc).</p>
+
+    <h3 style="margin:18px 0 8px;font-size:17px">🗣️ Sprechen — 3 phần thi nói Goethe A1</h3>
+
+    <div class="spk">
+      <span class="teil">Teil 1 · Sich vorstellen</span>
+      <div style="font-size:14px;margin-bottom:6px">Giới thiệu bản thân bằng 7 thông tin. Tự nói liền mạch ~1 phút.</div>
+      <div class="redem"><b>Name:</b> Ich heiße / Mein Name ist … · <b>Alter:</b> Ich bin … Jahre alt. · <b>Land:</b> Ich komme aus … · <b>Wohnort:</b> Ich wohne in … · <b>Sprachen:</b> Ich spreche … · <b>Beruf:</b> Ich bin … von Beruf. / Ich studiere … · <b>Hobby:</b> Mein Hobby ist … / In der Freizeit …</div>
+      <div class="ex"><span class="de">Ich heiße Minh. Ich bin 25 Jahre alt und komme aus Vietnam. Ich wohne in Hanoi. Ich spreche Vietnamesisch, Englisch und ein bisschen Deutsch. Ich bin Student. Mein Hobby ist Fußball.</span></div>
+    </div>
+
+    <div class="spk">
+      <span class="teil">Teil 2 · Đặt câu hỏi khi gặp TỪ KHÓA</span>
+      <div style="font-size:14px;margin-bottom:8px">Giám khảo đưa một <b>chủ đề</b> + một <b>thẻ từ khóa</b> (chỉ 1 từ). Việc của bạn: <b>tạo câu hỏi</b> chứa từ đó; bạn cùng cặp trả lời, rồi đổi vai.</div>
+      <div class="lbl">Bước 1 — Chọn từ để hỏi (W-Wort) hợp với từ khóa</div>
+      <table class="full">
+        <tr><th>Từ hỏi</th><th>Dùng khi từ khóa là…</th><th>Ví dụ câu hỏi</th></tr>
+        <tr><td><b>Was?</b> (gì)</td><td>đồ vật, món ăn, hoạt động</td><td class="de">Was kostet das Brot? · Was trinkst du?</td></tr>
+        <tr><td><b>Wann?</b> (khi nào)</td><td>thời gian, giờ, ngày</td><td class="de">Wann öffnet der Markt?</td></tr>
+        <tr><td><b>Wo?</b> (ở đâu)</td><td>địa điểm</td><td class="de">Wo ist der Supermarkt?</td></tr>
+        <tr><td><b>Wie viel?</b> (bao nhiêu)</td><td>giá, số lượng</td><td class="de">Wie viel kostet der Kaffee?</td></tr>
+        <tr><td><b>Wie?</b> (thế nào)</td><td>phương tiện, cách</td><td class="de">Wie fährst du zur Arbeit?</td></tr>
+        <tr><td><b>Wer?</b> (ai)</td><td>người</td><td class="de">Wer kocht heute?</td></tr>
+      </table>
+      <div class="lbl">Bước 2 — Công thức: <span style="color:var(--p)">W-Wort + động từ + (chủ ngữ) + từ khóa?</span></div>
+      <div class="redem">Thema <b>Einkaufen</b> · từ khóa <b>Brot</b> → <b>Was</b> kostet das <b>Brot</b>? <span style="color:var(--muted)">— Das Brot kostet 2 Euro.</span><br>
+      Thema <b>Tagesablauf</b> · từ khóa <b>Frühstück</b> → <b>Wann</b> ist das <b>Frühstück</b>? <span style="color:var(--muted)">— Um 8 Uhr.</span><br>
+      Thema <b>Reise</b> · từ khóa <b>Hotel</b> → <b>Wo</b> ist das <b>Hotel</b>? <span style="color:var(--muted)">— Im Zentrum.</span><br>
+      Thema <b>Freizeit</b> · từ khóa <b>Kino</b> → <b>Wann</b> gehen wir ins <b>Kino</b>?<br>
+      Thema <b>Essen</b> · từ khóa <b>Restaurant</b> → <b>Wo</b> ist das <b>Restaurant</b>?</div>
+      <div class="hint">💡 Nếu bí, hai từ hỏi luôn dùng được cho hầu hết từ khóa: <b>Was…?</b> và <b>Wann…?</b></div>
+    </div>
+
+    <div class="spk">
+      <span class="teil">Teil 3 · Thức mệnh lệnh (Imperativ) &amp; yêu cầu</span>
+      <div style="font-size:14px;margin-bottom:8px">Thẻ có hình/từ khóa → bạn nêu một <b>yêu cầu/mệnh lệnh</b>. Có 2 cách: dùng <b>Imperativ</b> hoặc câu hỏi lịch sự với <b>können</b>.</div>
+      <div class="lbl">Cách tạo Imperativ (3 dạng)</div>
+      <table class="full">
+        <tr><th>Với ai</th><th>Cách tạo</th><th>Ví dụ (kommen / aufmachen)</th></tr>
+        <tr><td><b>du</b> (thân mật)</td><td>Bỏ <b>-st</b> của ngôi du, bỏ luôn "du"</td><td class="de">du kommst → <b>Komm</b>! · <b>Mach</b> das Fenster <b>auf</b>!</td></tr>
+        <tr><td><b>ihr</b> (nhiều người thân)</td><td>Giữ nguyên dạng ngôi ihr, bỏ "ihr"</td><td class="de">ihr kommt → <b>Kommt</b>! · <b>Macht</b> das Fenster <b>auf</b>!</td></tr>
+        <tr><td><b>Sie</b> (lịch sự)</td><td>Động từ + <b>Sie</b> (giữ "Sie")</td><td class="de"><b>Kommen Sie</b>! · <b>Machen Sie</b> das Fenster <b>auf</b>!</td></tr>
+      </table>
+      <div class="hint">⚠️ Động từ đổi nguyên âm <b>e→i/ie</b> GIỮ đổi ở ngôi du: nehmen → <b>Nimm</b>! · lesen → <b>Lies</b>! · geben → <b>Gib</b>! &nbsp;|&nbsp; Nhưng <b>a→ä KHÔNG</b> đổi: fahren → <b>Fahr</b>! (không "Fähr"). &nbsp;|&nbsp; sein → <b>Sei</b>! / <b>Seien Sie</b>!</div>
+      <div class="lbl">Ví dụ theo từ khóa</div>
+      <div class="redem">Từ khóa <b>Fenster</b> → <b>Mach</b> bitte das Fenster <b>auf</b>! / <b>Kannst</b> du bitte das Fenster öffnen?<br>
+      Từ khóa <b>Licht</b> → <b>Machen Sie</b> bitte das Licht <b>an</b>!<br>
+      Từ khóa <b>Tür</b> → <b>Schließ</b> bitte die Tür! / <b>Mach</b> bitte die Tür <b>zu</b>!<br>
+      Từ khóa <b>Wasser</b> → <b>Gib</b> mir bitte das Wasser! / <b>Hol</b> bitte Wasser!<br>
+      Từ khóa <b>Telefon</b> → <b>Ruf</b> mich bitte <b>an</b>!</div>
+      <div class="hint">💡 Thêm <b>bitte</b> cho lịch sự. Mọi mệnh lệnh: động từ đứng ĐẦU câu, tiền tố tách (auf/an/zu) ra cuối.</div>
+    </div>
+
+    <h3 style="margin:24px 0 8px;font-size:17px">✍️ Schreiben — viết thư/email A1 đầy đủ</h3>
+    <p class="lead" style="margin-bottom:10px">Cấu trúc 5 phần. Học thuộc một bộ Redemittel cho mỗi phần để viết nhanh trong phòng thi.</p>
+
+    <div class="lbl">Redemittel theo từng phần</div>
+    <div class="redem">
+      <b>Anrede (chào):</b> Liebe/Lieber … (bạn) · Hallo … · Sehr geehrte Frau … / Sehr geehrter Herr … (trang trọng) — sau dấu phẩy xuống dòng, viết thường.<br>
+      <b>Einleitung (mở đầu):</b> Wie geht es dir? · Vielen Dank für deine E-Mail. · Ich schreibe dir, weil …<br>
+      <b>Hauptteil (thân):</b> Ich möchte … · Kannst du …? · Ich habe eine Frage: … · Leider kann ich nicht … (đề cập ĐỦ Leitpunkte)<br>
+      <b>Schluss (kết):</b> Bitte antworte mir bald. · Ich freue mich auf deine Antwort.<br>
+      <b>Gruß (chào cuối):</b> Viele Grüße · Liebe Grüße (thân) · Mit freundlichen Grüßen (trang trọng) — rồi xuống dòng ghi tên.
+    </div>
+
+    <div class="lbl">Bài mẫu hoàn chỉnh — đề: trả lời lời mời sinh nhật</div>
+    <div class="hint" style="margin-bottom:6px">Đề cho 3 Leitpunkte: <b>(1)</b> cảm ơn lời mời · <b>(2)</b> hỏi mang gì đến · <b>(3)</b> hẹn giờ đến.</div>
+    <div class="letter">
+      <div class="part">Anrede</div>Liebe Anna,
+      <div class="part">Einleitung + Leitpunkt 1 (cảm ơn)</div>wie geht es dir? Vielen Dank für deine Einladung zur Geburtstagsparty!
+      <div class="part">Hauptteil — Leitpunkt 2 (mang gì) + Leitpunkt 3 (giờ)</div>Ich komme sehr gern. Soll ich etwas mitbringen, zum Beispiel einen Kuchen? Ich komme am Samstag um 18 Uhr.
+      <div class="part">Schluss + Gruß</div>Bis Samstag! Liebe Grüße<br>Minh
+    </div>
+
+    <div class="recall" style="margin-top:4px">⚠️ <b>Nullregel:</b> đề luôn cho 3–4 Leitpunkte (ý bắt buộc). Bỏ sót dù 1 ý → bài có thể bị 0 điểm. Tự tick trước khi nộp:</div>
+    <label class="check"><input type="checkbox"> Đã chào đúng (Anrede) + xuống dòng viết thường</label>
+    <label class="check"><input type="checkbox"> Đã đề cập Leitpunkt 1</label>
+    <label class="check"><input type="checkbox"> Đã đề cập Leitpunkt 2</label>
+    <label class="check"><input type="checkbox"> Đã đề cập Leitpunkt 3</label>
+    <label class="check"><input type="checkbox"> Đã có lời kết + Gruß + tên</label>
+  </section>
+
+  <!-- ============ MINI TEST ============ -->
+  <section class="panel" id="test">
+    <h2 class="title">Mini-test — làm quen định dạng thi</h2>
+    <p class="lead">Goethe-Zertifikat A1 (Start Deutsch 1) gồm 4 phần. Quen định dạng giúp đỡ mất điểm oan.</p>
+    <div class="flowcard">
+      <h3>Cấu trúc bài thi Goethe A1</h3>
+      <table class="full">
+        <tr><th>Phần</th><th>Nội dung</th><th>Thời gian (≈)</th></tr>
+        <tr><td><b>Hören</b> (Nghe)</td><td class="de">3 phần: hội thoại ngắn, thông báo</td><td>~20 phút</td></tr>
+        <tr><td><b>Lesen</b> (Đọc)</td><td class="de">3 phần: email, biển báo, quảng cáo</td><td>~25 phút</td></tr>
+        <tr><td><b>Schreiben</b> (Viết)</td><td class="de">2 phần: điền mẫu đơn + viết 1 thư ngắn</td><td>~20 phút</td></tr>
+        <tr><td><b>Sprechen</b> (Nói)</td><td class="de">3 phần (thi theo nhóm): giới thiệu, hỏi-đáp, yêu cầu</td><td>~15 phút</td></tr>
+      </table>
+      <div class="hint">Cần đạt tổng <b>≥ 60%</b> để đậu. Xác nhận thang điểm chính xác với trung tâm thi của bạn.</div>
+    </div>
+
+    <div class="flowcard">
+      <h3>Lesen — Đúng (richtig) hay Sai (falsch)?</h3>
+      <p class="cap">Đọc câu, chọn r/f, rồi bấm "Xem đáp án".</p>
+      <div id="testRF"></div>
+      <button class="reveal-btn" onclick="document.querySelectorAll('#test .ans').forEach(a=>a.classList.add('show'))">Xem tất cả đáp án</button>
+    </div>
+
+    <div class="flowcard">
+      <h3>Sprachbausteine — điền từ đúng (luyện ngữ pháp)</h3>
+      <p class="cap">Phần dễ mất điểm nhất. Chọn đáp án trong tab "🎯 Luyện tập (chấm điểm)" để drill thêm.</p>
+      <div id="testGap"></div>
+    </div>
+  </section>
+
   <div id="overlay" onclick="if(event.target===this)closeModal()">
     <div class="modal" id="modal">
       <div class="mhead"><span class="dot" id="mDot"></span>
@@ -572,52 +830,69 @@
 const groups = [
   { c:'var(--v)', name:'Verben', de:'Động từ', pts:'Präsens · sein/haben · Modalverben · trennbare Verben · Perfekt · Imperativ',
     detail:[
-      {rl:'Chia Präsens (hiện tại)', rows:[['ich','-e','ich wohne'],['du','-st','du wohnst'],['er/sie/es','-t','er wohnt'],['wir','-en','wir wohnen'],['ihr','-t','ihr wohnt'],['sie/Sie','-en','sie wohnen']]},
-      {rl:'sein & haben (bất quy tắc — thuộc lòng)', rows:[['ich','bin','habe'],['du','bist','hast'],['er/sie/es','ist','hat'],['wir','sind','haben'],['ihr','seid','habt'],['sie/Sie','sind','haben']]},
-      {rl:'Động từ đổi nguyên âm (du / er-sie-es)', ex:[['fahren → du <b class="hl-v">fährst</b>, er <b class="hl-v">fährt</b>','lái/đi'],['lesen → du <b class="hl-v">liest</b>','đọc'],['essen → er <b class="hl-v">isst</b>','ăn'],['sprechen → sie <b class="hl-v">spricht</b>','nói'],['schlafen → er <b class="hl-v">schläft</b>','ngủ']]},
-      {rl:'Modalverben (können, müssen, möchten, wollen, dürfen) — Satzklammer', ex:[['Ich <b class="hl-v">kann</b> Deutsch <b class="hl-v">sprechen</b>.','Tôi có thể nói tiếng Đức.'],['Ich <b class="hl-v">möchte</b> einen Kaffee <b class="hl-v">trinken</b>.','Tôi muốn uống một cà phê.']]},
-      {rl:'Trennbare Verben (động từ tách): aufstehen, einkaufen, anfangen', ex:[['Ich <b class="hl-v">stehe</b> um 7 Uhr <b class="hl-v">auf</b>.','Tôi dậy lúc 7 giờ.'],['Ich <b class="hl-v">kaufe</b> im Supermarkt <b class="hl-v">ein</b>.','Tôi mua sắm ở siêu thị.']]},
-      {rl:'Perfekt (haben/sein + Partizip II)', ex:[['Ich <b class="hl-v">habe</b> Deutsch <b class="hl-v">gelernt</b>.','Tôi đã học tiếng Đức.'],['Ich <b class="hl-v">bin</b> nach Berlin <b class="hl-v">gefahren</b>.','Tôi đã đi Berlin. (di chuyển → sein)']]},
-      {rl:'Imperativ (mệnh lệnh)', ex:[['<b class="hl-v">Gehen Sie</b> geradeaus!','Ông/bà đi thẳng!'],['<b class="hl-v">Nimm</b> die Tram!','Cậu đi tàu điện đi!']]}
+      {rl:'1. Chia Präsens (hiện tại)', note:'Bỏ -en của nguyên thể lấy thân, thêm đuôi theo ngôi.', rows:[['Ngôi','Đuôi','wohnen'],['ich','-e','wohne'],['du','-st','wohnst'],['er/sie/es','-t','wohnt'],['wir','-en','wohnen'],['ihr','-t','wohnt'],['sie/Sie','-en','wohnen']]},
+      {rl:'2. Thân tận cùng -t / -d: thêm -e- cho dễ đọc', note:'arbeiten, finden, öffnen…', ex:[['arbeiten → du arbeit<b class="hl-v">est</b>, er arbeit<b class="hl-v">et</b>','làm việc'],['finden → du find<b class="hl-v">est</b>, er find<b class="hl-v">et</b>','tìm thấy']]},
+      {rl:'3. sein & haben (bất quy tắc — thuộc lòng)', rows:[['Ngôi','sein','haben'],['ich','bin','habe'],['du','bist','hast'],['er/sie/es','ist','hat'],['wir','sind','haben'],['ihr','seid','habt'],['sie/Sie','sind','haben']]},
+      {rl:'4. Động từ đổi nguyên âm (chỉ du và er/sie/es)', note:'a→ä, e→i, e→ie. Các ngôi khác giữ nguyên.', ex:[['fahren → du <b class="hl-v">fährst</b>, er <b class="hl-v">fährt</b>','lái/đi'],['lesen → du <b class="hl-v">liest</b>, er <b class="hl-v">liest</b>','đọc'],['essen → du <b class="hl-v">isst</b>, er <b class="hl-v">isst</b>','ăn'],['sprechen → er <b class="hl-v">spricht</b>','nói'],['nehmen → er <b class="hl-v">nimmt</b>','lấy'],['schlafen → er <b class="hl-v">schläft</b>','ngủ']]},
+      {rl:'5. werden & wissen (riêng biệt)', ex:[['werden → ich <b class="hl-v">werde</b>, du <b class="hl-v">wirst</b>, er <b class="hl-v">wird</b>','trở thành'],['wissen → ich <b class="hl-v">weiß</b>, du <b class="hl-v">weißt</b>, er <b class="hl-v">weiß</b>','biết']]},
+      {rl:'6. Modalverben — 6 động từ khuyết thiếu', note:'Modal chia ở vị trí 2, động từ chính ở dạng nguyên thể cuối câu (Satzklammer).', rows:[['Động từ','Nghĩa'],['können','có thể, biết'],['müssen','phải'],['wollen','muốn (quyết tâm)'],['möchten','muốn (lịch sự)'],['dürfen','được phép'],['sollen','nên, được dặn']]},
+      {rl:'Ví dụ Modalverben', ex:[['Ich <b class="hl-v">kann</b> Deutsch <b class="hl-v">sprechen</b>.','Tôi có thể nói tiếng Đức.'],['Du <b class="hl-v">musst</b> jetzt <b class="hl-v">gehen</b>.','Bạn phải đi bây giờ.'],['Ich <b class="hl-v">möchte</b> einen Kaffee <b class="hl-v">trinken</b>.','Tôi muốn uống cà phê.']]},
+      {rl:'7. Trennbare Verben (động từ tách)', note:'Tiền tố (auf-, ein-, an-, mit-, ab-, zu-…) tách ra và đẩy về CUỐI câu.', ex:[['Ich <b class="hl-v">stehe</b> um 7 Uhr <b class="hl-v">auf</b>. (aufstehen)','Tôi dậy lúc 7 giờ.'],['Ich <b class="hl-v">kaufe</b> im Supermarkt <b class="hl-v">ein</b>. (einkaufen)','Tôi mua sắm ở siêu thị.'],['Der Kurs <b class="hl-v">fängt</b> um 9 <b class="hl-v">an</b>. (anfangen)','Khóa học bắt đầu lúc 9.']]},
+      {rl:'8. Perfekt (haben/sein + Partizip II)', note:'Thì quá khứ khi nói. Di chuyển/đổi trạng thái → sein; còn lại → haben.', ex:[['Ich <b class="hl-v">habe</b> Deutsch <b class="hl-v">gelernt</b>.','Tôi đã học tiếng Đức.'],['Ich <b class="hl-v">bin</b> nach Berlin <b class="hl-v">gefahren</b>.','Tôi đã đi Berlin.']]},
+      {rl:'Cách tạo Partizip II', note:'Thường: ge+thân+t (machen→gemacht). Mạnh: ge+thân+en (fahren→gefahren). Động từ -ieren: KHÔNG ge (studieren→studiert). Tách: tiền tố+ge (einkaufen→eingekauft).'},
+      {rl:'9. Imperativ (mệnh lệnh)', note:'du: bỏ -st; ihr: như chia thường; Sie: động từ + Sie.', ex:[['<b class="hl-v">Komm</b>! / <b class="hl-v">Kommt</b>! / <b class="hl-v">Kommen Sie</b>!','Đến đi!'],['<b class="hl-v">Gehen Sie</b> geradeaus!','Ông/bà đi thẳng!'],['<b class="hl-v">Nimm</b> die Tram!','Đi tàu điện đi!']]}
     ]},
-  { c:'var(--a)', name:'Artikel & Nomen', de:'Mạo từ & Danh từ', pts:'der/die/das · ein/eine · kein · số nhiều (Plural)',
+  { c:'var(--a)', name:'Artikel & Nomen', de:'Mạo từ & Danh từ', pts:'der/die/das · ein/eine · kein · giống & số nhiều',
     detail:[
-      {rl:'Mạo từ xác định & không xác định (Nominativ)', rows:[['Giống','xác định','không xác định'],['đực (m)','der','ein'],['cái (f)','die','eine'],['trung (n)','das','ein'],['số nhiều','die','– (keine)']]},
-      {rl:'kein = phủ định danh từ (đi với ein hoặc không mạo từ)', ex:[['Ich habe <b class="hl-k">kein</b> Auto.','Tôi không có ô tô.'],['Das ist <b class="hl-k">keine</b> Banane.','Đó không phải quả chuối.']]},
-      {rl:'Số nhiều — học LUÔN kèm danh từ (đầu tư quan trọng nhất cho B1)', ex:[['der Tisch → die <b class="hl-a">Tische</b>','cái bàn'],['die Frau → die <b class="hl-a">Frauen</b>','phụ nữ'],['das Kind → die <b class="hl-a">Kinder</b>','đứa trẻ'],['der Apfel → die <b class="hl-a">Äpfel</b> (Umlaut)','quả táo'],['das Auto → die <b class="hl-a">Autos</b>','ô tô']]}
+      {rl:'1. Mạo từ xác định & không xác định (Nominativ)', note:'Mỗi danh từ có 1 giống cố định — học thuộc kèm từ.', rows:[['Giống','xác định','không XĐ','phủ định'],['đực (m)','der','ein','kein'],['cái (f)','die','eine','keine'],['trung (n)','das','ein','kein'],['số nhiều','die','–','keine']]},
+      {rl:'2. Mẹo đoán giống (không tuyệt đối)', rows:[['Thường der','Thường die','Thường das'],['nghề nam: Lehrer','-ung, -heit, -keit','-chen, -lein'],['mùa, tháng, thứ','-ion, -tät','-o: Auto, Büro'],['-er: Computer','-e (nhiều)','từ động từ: Essen']]},
+      {rl:'3. Danh từ ghép → mang giống của TỪ CUỐI', ex:[['die Hand + der Schuh → <b class="hl-a">der</b> Handschuh','găng tay'],['das Haus + die Tür → <b class="hl-a">die</b> Haustür','cửa nhà']]},
+      {rl:'4. kein = phủ định danh từ', note:'Dùng kein khi danh từ đi với ein hoặc không có mạo từ.', ex:[['Ich habe <b class="hl-k">kein</b> Auto.','Tôi không có ô tô.'],['Das ist <b class="hl-k">keine</b> Banane.','Đó không phải quả chuối.'],['Ich habe <b class="hl-k">keine</b> Geschwister.','Tôi không có anh chị em.']]},
+      {rl:'5. Số nhiều (Plural) — 5 đuôi chính', note:'Học LUÔN kèm danh từ. Bảng đầy đủ ở tab "Bảng tra cứu".', rows:[['Đuôi','Ví dụ'],['-e','der Tisch → die Tische'],['-er (+Umlaut)','das Kind → die Kinder · das Buch → die Bücher'],['-(e)n','die Frau → die Frauen'],['-s','das Auto → die Autos'],['– / Umlaut','der Apfel → die Äpfel']]}
     ]},
-  { c:'var(--k)', name:'Kasus', de:'Cách', pts:'Nominativ (chủ ngữ) · Akkusativ (tân ngữ trực tiếp) · Dativ (giới thiệu)',
+  { c:'var(--k)', name:'Kasus', de:'Cách', pts:'Nominativ · Akkusativ · Dativ — câu hỏi & mạo từ',
     detail:[
-      {rl:'Nominativ → Akkusativ: CHỈ giống đực đổi!', rows:[['Giống','Nominativ','Akkusativ'],['đực','der / ein / kein','den / einen / keinen'],['cái','die / eine','die / eine (giữ nguyên)'],['trung','das / ein','das / ein (giữ nguyên)'],['số nhiều','die','die (giữ nguyên)']]},
-      {rl:'Akkusativ — sau haben, es gibt, mögen, kaufen…', ex:[['Ich habe <b class="hl-k">einen</b> Bruder.','Tôi có một anh trai. (đực → einen)'],['Es gibt <b class="hl-k">einen</b> Tisch.','Có một cái bàn.'],['Ich kaufe <b class="hl-k">eine</b> Jacke.','Tôi mua một cái áo khoác.']]},
-      {rl:'Dativ — sau mit, bei, zu, von, gefallen, Wechselpräp. (Wo?)', rows:[['đực','dem / einem'],['cái','der / einer'],['trung','dem / einem'],['số nhiều','den + -n']]},
-      {rl:'Ví dụ Dativ', ex:[['Das Buch ist auf <b class="hl-d">dem</b> Tisch.','Quyển sách ở trên bàn.'],['Die Jacke gefällt <b class="hl-d">mir</b>.','Tôi thích cái áo khoác. (gefallen + Dativ)']]}
+      {rl:'1. Ba cách & câu hỏi nhận biết', rows:[['Cách','Vai trò','Câu hỏi'],['Nominativ','chủ ngữ','Wer? Was?'],['Akkusativ','tân ngữ trực tiếp','Wen? Was?'],['Dativ','tân ngữ gián tiếp','Wem? (cho ai)']]},
+      {rl:'2. Nominativ → Akkusativ: CHỈ giống đực đổi!', rows:[['Giống','Nominativ','Akkusativ'],['đực','der/ein/kein','den/einen/keinen'],['cái','die/eine','die/eine (giữ)'],['trung','das/ein','das/ein (giữ)'],['số nhiều','die','die (giữ)']]},
+      {rl:'Akkusativ — sau haben, es gibt, brauchen, mögen, kaufen…', ex:[['Ich habe <b class="hl-k">einen</b> Bruder.','Tôi có một anh trai.'],['Es gibt <b class="hl-k">einen</b> Park.','Có một công viên.'],['Ich kaufe <b class="hl-k">eine</b> Jacke.','Tôi mua một áo khoác.']]},
+      {rl:'3. Dativ — mạo từ', rows:[['Giống','xác định','không XĐ'],['đực','dem','einem'],['cái','der','einer'],['trung','dem','einem'],['số nhiều','den (+ -n)','—']]},
+      {rl:'Dùng Dativ sau: mit, bei, zu, von, nach, aus, seit + Wechselpräp.(Wo?)', ex:[['Das Buch ist auf <b class="hl-d">dem</b> Tisch.','Quyển sách ở trên bàn.'],['Ich fahre mit <b class="hl-d">dem</b> Bus.','Tôi đi bằng xe buýt.'],['Ich wohne bei <b class="hl-d">meinen</b> Eltern.','Tôi sống với bố mẹ.']]},
+      {rl:'4. Động từ luôn đi với Dativ (học thuộc)', note:'gefallen, helfen, danken, gehören, antworten… tân ngữ ở Dativ.', ex:[['Das Buch <b class="hl-v">gefällt</b> <b class="hl-d">mir</b>.','Tôi thích quyển sách.'],['Ich <b class="hl-v">helfe</b> <b class="hl-d">dir</b>.','Tôi giúp bạn.'],['Ich <b class="hl-v">danke</b> <b class="hl-d">Ihnen</b>.','Cảm ơn ông/bà.']]}
     ]},
-  { c:'var(--pr)', name:'Pronomen', de:'Đại từ', pts:'Personalpronomen · Possessivartikel (mein, dein…) · đại từ Akkusativ/Dativ',
+  { c:'var(--pr)', name:'Pronomen', de:'Đại từ', pts:'Personalpronomen · Possessivartikel · man',
     detail:[
-      {rl:'Đại từ nhân xưng', rows:[['Nom.','Akk.','Dativ'],['ich','mich','mir'],['du','dich','dir'],['er','ihn','ihm'],['sie','sie','ihr'],['es','es','ihm'],['wir','uns','uns'],['ihr','euch','euch'],['sie/Sie','sie/Sie','ihnen/Ihnen']]},
-      {rl:'Possessivartikel (sở hữu)', ex:[['<b class="hl-p">mein</b> Vater, <b class="hl-p">meine</b> Mutter','bố tôi, mẹ tôi'],['<b class="hl-p">dein</b> Bruder','anh trai cậu'],['<b class="hl-p">sein</b> Auto (của anh ấy) / <b class="hl-p">ihr</b> Auto (của cô ấy)','xe của anh/cô ấy']]},
-      {rl:'Possessiv cũng đổi theo Kasus (như ein)', ex:[['Ich besuche <b class="hl-p">meinen</b> Bruder.','Tôi thăm anh trai tôi. (Akk. đực → meinen)']]}
+      {rl:'1. Đại từ nhân xưng (3 cách)', rows:[['Nominativ','Akkusativ','Dativ'],['ich','mich','mir'],['du','dich','dir'],['er','ihn','ihm'],['sie (cô ấy)','sie','ihr'],['es','es','ihm'],['wir','uns','uns'],['ihr','euch','euch'],['sie/Sie','sie/Sie','ihnen/Ihnen']]},
+      {rl:'Ví dụ', ex:[['Ich liebe <b class="hl-p">dich</b>. (Akk.)','Anh yêu em.'],['Er hilft <b class="hl-p">mir</b>. (Dativ)','Anh ấy giúp tôi.'],['Wie geht es <b class="hl-p">dir</b>?','Bạn khỏe không?']]},
+      {rl:'2. Possessivartikel (mạo từ sở hữu)', note:'Mỗi ngôi một từ; đuôi biến đổi như ein/kein.', rows:[['Người','Sở hữu'],['ich','mein'],['du','dein'],['er / es','sein'],['sie (cô ấy)','ihr'],['wir','unser'],['ihr','euer'],['sie / Sie','ihr / Ihr']]},
+      {rl:'Possessiv đổi theo giống & cách (như ein)', ex:[['<b class="hl-p">mein</b> Vater, <b class="hl-p">meine</b> Mutter, <b class="hl-p">mein</b> Kind','bố/mẹ/con tôi'],['Ich besuche <b class="hl-p">meinen</b> Bruder. (Akk. đực)','Tôi thăm anh trai tôi.'],['Ich spiele mit <b class="hl-p">meinem</b> Hund. (Dativ)','Tôi chơi với chó của tôi.']]},
+      {rl:'3. man — "người ta / ta" (chung chung)', note:'Chia động từ như er/sie/es.', ex:[['<b class="hl-p">Man</b> spricht hier Deutsch.','Ở đây người ta nói tiếng Đức.'],['Wo kann <b class="hl-p">man</b> Tickets kaufen?','Mua vé ở đâu?']]}
     ]},
-  { c:'var(--s)', name:'Präpositionen', de:'Giới từ', pts:'Akkusativ/Dativ cố định · Wechselpräpositionen · giới từ thời gian & nơi chốn',
+  { c:'var(--s)', name:'Präpositionen', de:'Giới từ', pts:'Akkusativ · Dativ · Wechselpräp · thời gian — xem tab "Giới từ chi tiết"',
     detail:[
-      {rl:'Giới từ thời gian', ex:[['<b class="hl-d">am</b> Montag, <b class="hl-d">am</b> Wochenende','vào thứ Hai, cuối tuần'],['<b class="hl-d">um</b> 8 Uhr','lúc 8 giờ'],['<b class="hl-d">im</b> Januar, <b class="hl-d">im</b> Sommer','vào tháng Một, mùa hè']]},
-      {rl:'Wechselpräpositionen: in/an/auf/unter/über/neben/zwischen/vor/hinter', rows:[['Câu hỏi','Cách','Ví dụ'],['Wo? (ở đâu)','Dativ','Das Buch ist auf dem Tisch.'],['Wohin? (đi đâu)','Akkusativ','Ich lege das Buch auf den Tisch.']]},
-      {rl:'Giới từ nơi chốn thường gặp', ex:[['Ich fahre <b class="hl-d">nach</b> Berlin.','Tôi đi Berlin. (thành phố/nước)'],['Ich gehe <b class="hl-d">zum</b> Bahnhof.','Tôi đến nhà ga. (zu+dem=zum)'],['Ich bin <b class="hl-d">bei</b> Anna.','Tôi ở chỗ Anna.']]}
+      {rl:'1. Giới từ LUÔN đi với Akkusativ', note:'Nhớ nhóm: durch, für, gegen, ohne, um.', ex:[['Ich gehe <b class="hl-k">durch</b> den Park.','Tôi đi qua công viên.'],['ein Geschenk <b class="hl-k">für</b> dich','món quà cho bạn'],['<b class="hl-k">ohne</b> meinen Bruder','không có anh tôi']]},
+      {rl:'2. Giới từ LUÔN đi với Dativ', note:'Nhớ nhóm: aus, bei, mit, nach, seit, von, zu.', ex:[['Ich komme <b class="hl-d">aus</b> Vietnam.','Tôi đến từ Việt Nam.'],['Ich fahre <b class="hl-d">mit</b> dem Bus.','Tôi đi bằng xe buýt.'],['Ich gehe <b class="hl-d">zum</b> Arzt.','Tôi đi bác sĩ.']]},
+      {rl:'3. Wechselpräpositionen (9 giới từ hai mặt)', note:'in/an/auf/über/unter/vor/hinter/neben/zwischen. Chi tiết ở tab "Giới từ chi tiết".', rows:[['Câu hỏi','Cách','Ví dụ'],['Wo? (ở đâu)','Dativ','Das Buch ist auf dem Tisch.'],['Wohin? (đi đâu)','Akkusativ','Ich lege es auf den Tisch.']]},
+      {rl:'4. Giới từ thời gian', ex:[['<b class="hl-d">am</b> Montag, <b class="hl-d">am</b> Wochenende','vào thứ Hai, cuối tuần'],['<b class="hl-d">um</b> 8 Uhr','lúc 8 giờ'],['<b class="hl-d">im</b> Januar, <b class="hl-d">im</b> Sommer','tháng Một, mùa hè']]},
+      {rl:'5. Giới từ rút gọn (bắt buộc)', ex:[['an+dem=<b class="hl-d">am</b> · in+dem=<b class="hl-d">im</b>','am / im'],['zu+dem=<b class="hl-d">zum</b> · zu+der=<b class="hl-d">zur</b>','zum / zur'],['in+das=<b class="hl-d">ins</b> · an+das=<b class="hl-d">ans</b>','ins / ans']]}
     ]},
   { c:'var(--x)', name:'Adjektiv · Zahlen · Zeit', de:'Tính từ · Số · Thời gian', pts:'tính từ vị ngữ · gern/lieber · số đếm · giờ · ngày tháng',
     detail:[
-      {rl:'Tính từ làm vị ngữ (không chia ở A1)', ex:[['Die Wohnung ist <b class="hl-x">groß</b>.','Căn hộ thì rộng.'],['Das Hemd ist <b class="hl-x">teuer</b>.','Cái áo sơ mi thì đắt.']]},
-      {rl:'gern / lieber / am liebsten (mức độ thích)', ex:[['Ich spiele <b class="hl-x">gern</b> Fußball.','Tôi thích chơi bóng đá.'],['Ich trinke <b class="hl-x">lieber</b> Tee.','Tôi thích uống trà hơn.']]},
-      {rl:'Giờ (Uhrzeit)', ex:[['Es ist <b class="hl-x">halb</b> acht. (7:30)','Bảy giờ rưỡi.'],['Es ist <b class="hl-x">Viertel nach</b> drei. (3:15)','Ba giờ mười lăm.'],['um wie viel Uhr? → <b class="hl-x">um</b> 8 Uhr','lúc mấy giờ? → lúc 8 giờ']]},
-      {rl:'Thứ trong tuần & tháng', ex:[['Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag','các thứ'],['Januar … Dezember','các tháng']]}
+      {rl:'1. Tính từ làm vị ngữ (A1: KHÔNG chia đuôi)', note:'Sau sein / werden / bleiben, tính từ giữ nguyên.', ex:[['Die Wohnung ist <b class="hl-x">groß</b>.','Căn hộ rộng.'],['Das Hemd ist <b class="hl-x">teuer</b>.','Áo sơ mi đắt.']]},
+      {rl:'2. gern / lieber / am liebsten', note:'Diễn tả mức độ thích: nguyên / hơn / nhất.', ex:[['Ich spiele <b class="hl-x">gern</b> Fußball.','Tôi thích chơi bóng đá.'],['Ich trinke <b class="hl-x">lieber</b> Tee.','Tôi thích trà hơn.'],['Ich esse <b class="hl-x">am liebsten</b> Pizza.','Tôi thích nhất pizza.']]},
+      {rl:'3. Số đếm (Zahlen)', note:'Từ 21 đọc ĐẢO: đơn vị + und + chục. 21 = einundzwanzig.', rows:[['Số','Đức','Số','Đức'],['1','eins','12','zwölf'],['7','sieben','20','zwanzig'],['8','acht','21','einundzwanzig'],['10','zehn','100','(ein)hundert']]},
+      {rl:'4. Giờ (Uhrzeit)', note:'halb = TRỪ nửa giờ tới giờ kế. halb acht = 7:30.', ex:[['Es ist <b class="hl-x">halb</b> acht. (7:30)','Bảy giờ rưỡi.'],['Es ist <b class="hl-x">Viertel nach</b> drei. (3:15)','Ba giờ mười lăm.'],['Es ist <b class="hl-x">Viertel vor</b> neun. (8:45)','Chín giờ kém mười lăm.']]},
+      {rl:'5. Ngày tháng (Datum)', note:'Dùng số thứ tự + dấu chấm. "vào ngày" → am …-ten.', ex:[['Heute ist <b class="hl-x">der erste</b> Mai. (1.5.)','Hôm nay là 1/5.'],['Ich komme <b class="hl-x">am dritten</b> Juni. (am 3.6.)','Tôi đến ngày 3/6.']]},
+      {rl:'Thứ trong tuần & tháng', ex:[['Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag','các thứ'],['Januar, Februar … Dezember','các tháng']]}
     ]},
-  { c:'var(--p)', name:'Satzbau', de:'Trật tự câu', pts:'động từ ở vị trí 2 · Satzklammer · W-Fragen / Ja-Nein-Fragen',
+  { c:'var(--p)', name:'Satzbau', de:'Trật tự câu', pts:'V2 · Satzklammer · câu hỏi · und/oder/aber/denn · nicht',
     detail:[
-      {rl:'QUY TẮC VÀNG: động từ chia luôn ở vị trí 2', ex:[['<b class="hl-p">Heute gehe ich</b> ins Kino.','Hôm nay tôi đi xem phim. (KHÔNG: Heute ich gehe)'],['<b class="hl-p">Ich wohne</b> in Hanoi.','Tôi sống ở Hà Nội.']]},
-      {rl:'Satzklammer (gọng kìm): V2 … phần còn lại ở CUỐI', ex:[['Ich <b class="hl-v">muss</b> heute viel <b class="hl-v">arbeiten</b>.','Hôm nay tôi phải làm nhiều. (modal … infinitiv)'],['Ich <b class="hl-v">habe</b> einen Film <b class="hl-v">gesehen</b>.','Tôi đã xem một phim. (Perfekt)'],['Ich <b class="hl-v">stehe</b> früh <b class="hl-v">auf</b>.','Tôi dậy sớm. (động từ tách)']]},
-      {rl:'Câu hỏi', rows:[['Loại','Cấu trúc','Ví dụ'],['W-Frage','Từ hỏi + V2','Woher kommst du?'],['Ja/Nein','V1 + chủ ngữ','Kommst du aus Vietnam?']]},
-      {rl:'Từ hỏi W cần nhớ', ex:[['Wer? Was? Wo? Woher? Wohin? Wann? Wie? Warum? Welch-? Wie viel?','ai/gì/ở đâu/từ đâu/đi đâu/khi nào/như thế nào/tại sao/cái nào/bao nhiêu']]}
+      {rl:'1. QUY TẮC VÀNG: động từ chia ở vị trí 2', ex:[['<b class="hl-p">Heute gehe ich</b> ins Kino.','Hôm nay tôi đi xem phim. (KHÔNG "Heute ich gehe")'],['<b class="hl-p">Ich wohne</b> in Hanoi.','Tôi sống ở Hà Nội.']]},
+      {rl:'2. Satzklammer (gọng kìm)', note:'Phần động từ thứ hai (Infinitiv / Partizip II / tiền tố tách) bị đẩy ra CUỐI.', ex:[['Ich <b class="hl-v">muss</b> heute viel <b class="hl-v">arbeiten</b>.','Hôm nay tôi phải làm nhiều.'],['Ich <b class="hl-v">habe</b> einen Film <b class="hl-v">gesehen</b>.','Tôi đã xem một phim.'],['Ich <b class="hl-v">stehe</b> früh <b class="hl-v">auf</b>.','Tôi dậy sớm.']]},
+      {rl:'3. Câu hỏi', rows:[['Loại','Cấu trúc','Ví dụ'],['W-Frage','Từ hỏi + V2 + CN','Woher kommst du?'],['Ja/Nein','V1 + CN','Kommst du aus Vietnam?']]},
+      {rl:'Từ hỏi W cần nhớ', ex:[['Wer? Was? Wo? Woher? Wohin? Wann? Wie? Warum? Welch-? Wie viel?','ai/gì/ở đâu/từ đâu/đi đâu/khi nào/thế nào/tại sao/cái nào/bao nhiêu']]},
+      {rl:'4. Liên từ KHÔNG đổi trật tự: und, oder, aber, denn', note:'Nối hai câu; động từ vẫn ở vị trí 2 sau liên từ.', ex:[['Ich bleibe zu Hause, <b class="hl-p">denn</b> es regnet.','Tôi ở nhà vì trời mưa.'],['Er ist müde, <b class="hl-p">aber</b> er arbeitet.','Anh ấy mệt nhưng vẫn làm.']]},
+      {rl:'5. Trật tự bổ ngữ: Thời gian trước Nơi chốn', note:'Quy tắc đơn giản A1: "khi nào" đứng trước "ở đâu".', ex:[['Ich fahre <b class="hl-x">morgen</b> <b class="hl-d">nach Berlin</b>.','Mai tôi đi Berlin.']]},
+      {rl:'6. Vị trí "nicht"', note:'nicht đứng cuối (phủ định cả câu) hoặc ngay trước từ cần phủ định.', ex:[['Ich komme <b class="hl-k">nicht</b>.','Tôi không đến.'],['Das Auto ist <b class="hl-k">nicht</b> teuer.','Xe không đắt.']]}
     ]}
 ];
 
@@ -788,6 +1063,7 @@ groups.forEach((g,i)=>{
   let d='';
   g.detail.forEach(r=>{
     d+=`<div class="rule"><div class="rl">${r.rl}</div>`;
+    if(r.note)d+=`<div style="font-size:13px;color:var(--muted);margin:2px 0 6px">${r.note}</div>`;
     if(r.rows){d+='<table class="mini">';r.rows.forEach((row,ri)=>{d+='<tr>';row.forEach(c=>{d+= ri===0?`<th>${c}</th>`:`<td>${c}</td>`});d+='</tr>'});d+='</table>';}
     if(r.ex){r.ex.forEach(e=>{d+=`<div class="ex"><div class="de">${e[0]}</div><div class="vi">${e[1]}</div></div>`})}
     d+='</div>';
@@ -1005,6 +1281,188 @@ document.querySelectorAll('.build select').forEach(s=>{
   });
 });
 templates.forEach((t,ti)=>assemble(ti));
+
+/* ---------- COMBINE: thêm ngân hàng ví dụ ---------- */
+const combineEx=[
+  [['Ich trinke einen Kaffee.','Tôi uống một cà phê.'],['Maria kauft einen Apfel.','Maria mua một quả táo.'],['Wir lernen Deutsch.','Chúng tôi học tiếng Đức.'],['Er hat einen Hund.','Anh ấy có một con chó.'],['Heute koche ich Suppe.','Hôm nay tôi nấu súp.'],['Am Abend lese ich ein Buch.','Buổi tối tôi đọc một quyển sách.']],
+  [['Ich kann gut schwimmen.','Tôi bơi giỏi.'],['Du musst die Hausaufgaben machen.','Bạn phải làm bài tập.'],['Wir wollen ins Kino gehen.','Chúng tôi muốn đi xem phim.'],['Ich habe einen Film gesehen.','Tôi đã xem một phim.'],['Sie ist nach Hause gegangen.','Cô ấy đã về nhà.'],['Ich rufe dich morgen an.','Mai tôi gọi cho bạn.']],
+  [['Ich sehe den Mann.','Tôi thấy người đàn ông.'],['Sie kauft einen Rock.','Cô ấy mua một cái váy.'],['Wir brauchen einen Tisch.','Chúng tôi cần một cái bàn.'],['Ich habe keinen Bruder.','Tôi không có anh trai.'],['Er nimmt den Bus.','Anh ấy đi xe buýt.'],['Ich möchte einen Tee.','Cho tôi một trà.']],
+  [['Wie heißt du?','Bạn tên gì?'],['Wo wohnst du?','Bạn sống ở đâu?'],['Was machst du gern?','Bạn thích làm gì?'],['Kommst du aus Vietnam?','Bạn đến từ Việt Nam à?'],['Hast du Zeit?','Bạn có thời gian không?'],['Wann beginnt der Kurs?','Khóa học bắt đầu khi nào?']],
+  [['Ich habe Deutsch gelernt.','Tôi đã học tiếng Đức.'],['Wir haben Pizza gegessen.','Chúng tôi đã ăn pizza.'],['Er ist nach Berlin gefahren.','Anh ấy đã đi Berlin.'],['Sie ist um 7 Uhr aufgestanden.','Cô ấy dậy lúc 7 giờ.'],['Ich habe ein Buch gelesen.','Tôi đã đọc một quyển sách.'],['Hast du das gemacht?','Bạn đã làm việc đó à?']],
+  [['Ich habe kein Auto.','Tôi không có ô tô.'],['Das ist keine Banane.','Đó không phải quả chuối.'],['Ich wohne nicht in Berlin.','Tôi không sống ở Berlin.'],['Der Kaffee ist nicht gut.','Cà phê không ngon.'],['Ich mag den Film nicht.','Tôi không thích phim đó.'],['Wir haben keine Zeit.','Chúng tôi không có thời gian.']],
+  [['Das ist mein Vater.','Đây là bố tôi.'],['Meine Mutter kocht gut.','Mẹ tôi nấu ăn ngon.'],['Ich besuche meinen Bruder.','Tôi thăm anh trai tôi.'],['Wo ist dein Buch?','Sách của bạn đâu?'],['Sein Auto ist neu.','Xe của anh ấy mới.'],['Ihre Schwester wohnt in Köln.','Chị của cô ấy sống ở Köln.']]
+];
+document.querySelectorAll('#combine .flowcard').forEach((fc,i)=>{
+  if(!combineEx[i])return;
+  const box=document.createElement('div');
+  box.innerHTML='<div class="lbl" style="margin-top:14px">Ví dụ thêm (đọc to để luyện)</div>'+
+    combineEx[i].map(e=>`<div class="ex"><div class="de">${e[0]}</div><div class="vi">${e[1]}</div></div>`).join('');
+  fc.appendChild(box);
+});
+
+/* ---------- PRACTICE QUIZ (graded) ---------- */
+const pquiz=[
+  {cat:'Satzbau',q:'Heute ___ ich ins Kino.',o:['gehe','gehst','gehen'],a:0,e:'Chủ ngữ ich → đuôi -e; động từ luôn ở vị trí 2.'},
+  {cat:'Akkusativ',q:'Ich habe ___ Bruder.',o:['ein','einen','eine'],a:1,e:'der Bruder (đực) → Akkusativ ein→einen.'},
+  {cat:'Artikel',q:'Das ist ___ Auto.',o:['einen','eine','ein'],a:2,e:'das Auto (trung) → ein, không đổi ở Akkusativ.'},
+  {cat:'Präpos.',q:'Ich fahre ___ Berlin.',o:['nach','in','zu'],a:0,e:'Thành phố/quốc gia không mạo từ → nach.'},
+  {cat:'Wechselpräp.',q:'Das Buch liegt ___ Tisch. (Wo?)',o:['auf den','auf dem','auf der'],a:1,e:'Wo? → Dativ; der Tisch → dem.'},
+  {cat:'Modalverb',q:'Ich ___ Deutsch lernen.',o:['will','willst','wollen'],a:0,e:'ich → will (modal không -e ở ich).'},
+  {cat:'Frage',q:'___ du aus Vietnam?',o:['Kommt','Kommst','Kommen'],a:1,e:'Ja/Nein-Frage: động từ vị trí 1, du → kommst.'},
+  {cat:'Phủ định',q:'Ich habe ___ Zeit.',o:['kein','keine','nicht'],a:1,e:'die Zeit (cái) → keine (phủ định danh từ).'},
+  {cat:'Perfekt',q:'Ich ___ nach Hause gegangen.',o:['habe','bin','ist'],a:1,e:'gehen = di chuyển → dùng sein; ich → bin.'},
+  {cat:'Partizip II',q:'Partizip II của "machen" là:',o:['gemacht','gemachen','macht'],a:0,e:'Động từ thường: ge + …+ t → gemacht.'},
+  {cat:'Động từ',q:'er (fahren) → er ___',o:['fahrt','fährt','fahren'],a:1,e:'Đổi nguyên âm a→ä ở er: fährt.'},
+  {cat:'Wechselpräp.',q:'Ich lege das Buch ___ Tisch. (Wohin?)',o:['auf dem','auf den','auf das'],a:1,e:'Wohin? → Akkusativ; der Tisch → den.'},
+  {cat:'Possessiv',q:'Ich besuche ___ Bruder.',o:['mein','meinen','meine'],a:1,e:'Akkusativ giống đực → meinen.'},
+  {cat:'Dativ',q:'Ich fahre mit ___ Bus.',o:['den','dem','der'],a:1,e:'mit + Dativ; der Bus → dem.'},
+  {cat:'Uhrzeit',q:'7:30 đọc là:',o:['halb acht','halb sieben','Viertel acht'],a:0,e:'halb acht = nửa đường tới 8 (7:30).'},
+  {cat:'Modalverb',q:'Er ___ schwimmen.',o:['kann','kannst','können'],a:0,e:'er → kann.'},
+  {cat:'Zeit',q:'___ Montag habe ich Kurs.',o:['Um','Am','Im'],a:1,e:'Thứ trong tuần → am.'},
+  {cat:'mögen',q:'Ich ___ Kaffee.',o:['mag','möchte','magst'],a:0,e:'ich → mag (sở thích chung).'}
+];
+let pqi=0,pqScore=0,pqDone=false;
+document.getElementById('pqTotal').textContent=pquiz.length;
+function renderPQ(){
+  const q=pquiz[pqi];pqDone=false;
+  document.getElementById('pqNum').textContent=pqi+1;
+  document.getElementById('pqScore').textContent=pqScore;
+  let opts=q.o.map((o,i)=>`<button class="pq-opt" onclick="pqAnswer(${i})">${o}</button>`).join('');
+  document.getElementById('pqBox').innerHTML=`<div class="pq-card">
+    <div class="pq-cat">${q.cat}</div><div class="pq-q">${q.q}</div>
+    <div class="pq-opts">${opts}</div>
+    <div class="pq-explain" id="pqEx"></div>
+    <div class="pq-foot"><button class="btn primary" id="pqNext" style="display:none" onclick="pqNext()">${pqi<pquiz.length-1?'Câu tiếp →':'Xem kết quả'}</button></div>
+  </div>`;
+}
+function pqAnswer(i){
+  if(pqDone)return;pqDone=true;const q=pquiz[pqi];
+  const btns=document.querySelectorAll('#pqBox .pq-opt');
+  btns.forEach((b,bi)=>{b.classList.add('disabled');if(bi===q.a)b.classList.add('correct');});
+  if(i===q.a){pqScore++;document.getElementById('pqScore').textContent=pqScore;}
+  else btns[i].classList.add('wrong');
+  const ex=document.getElementById('pqEx');
+  ex.innerHTML=(i===q.a?'✅ Đúng! ':'❌ Chưa đúng. ')+'<b>'+q.o[q.a]+'</b> — '+q.e;
+  ex.classList.add('show');
+  document.getElementById('pqNext').style.display='inline-block';
+}
+function pqNext(){
+  if(pqi<pquiz.length-1){pqi++;renderPQ();}
+  else{
+    const pct=Math.round(pqScore/pquiz.length*100);
+    const msg=pct>=90?'Xuất sắc! 🎉':pct>=70?'Tốt lắm! 👍':pct>=50?'Khá ổn, ôn thêm nhé.':'Cần ôn lại kỹ hơn.';
+    document.getElementById('pqBox').innerHTML=`<div class="pq-result">
+      <div class="big">${pqScore}/${pquiz.length}</div>
+      <div class="barwrap"><div style="width:${pct}%"></div></div>
+      <div style="font-size:16px;margin:8px 0">${pct}% — ${msg}</div>
+      <button class="btn primary" onclick="pqi=0;pqScore=0;renderPQ()">Làm lại từ đầu</button>
+    </div>`;
+  }
+}
+renderPQ();
+
+/* ---------- TABLES ---------- */
+const irr=[
+ ['sein','ist','gewesen','sein','thì/là'],['haben','hat','gehabt','haben','có'],
+ ['fahren','fährt','gefahren','sein','lái/đi'],['gehen','geht','gegangen','sein','đi bộ'],
+ ['kommen','kommt','gekommen','sein','đến'],['fliegen','fliegt','geflogen','sein','bay'],
+ ['bleiben','bleibt','geblieben','sein','ở lại'],['laufen','läuft','gelaufen','sein','chạy'],
+ ['werden','wird','geworden','sein','trở thành'],['essen','isst','gegessen','haben','ăn'],
+ ['lesen','liest','gelesen','haben','đọc'],['sprechen','spricht','gesprochen','haben','nói'],
+ ['sehen','sieht','gesehen','haben','nhìn/xem'],['nehmen','nimmt','genommen','haben','lấy'],
+ ['geben','gibt','gegeben','haben','đưa/cho'],['treffen','trifft','getroffen','haben','gặp'],
+ ['schlafen','schläft','geschlafen','haben','ngủ'],['trinken','trinkt','getrunken','haben','uống'],
+ ['finden','findet','gefunden','haben','tìm thấy'],['schreiben','schreibt','geschrieben','haben','viết'],
+ ['helfen','hilft','geholfen','haben','giúp'],['waschen','wäscht','gewaschen','haben','rửa/giặt'],
+ ['tragen','trägt','getragen','haben','mang/mặc'],['vergessen','vergisst','vergessen','haben','quên'],
+ ['beginnen','beginnt','begonnen','haben','bắt đầu'],['verstehen','versteht','verstanden','haben','hiểu'],
+ ['wissen','weiß','gewusst','haben','biết'],['stehen','steht','gestanden','haben','đứng']
+];
+let h='<tr><th>Infinitiv</th><th>er/sie/es</th><th>Partizip II</th><th>Hilfsverb</th><th>Nghĩa</th></tr>';
+irr.forEach(r=>{const se=r[3]==='sein';h+=`<tr><td class="de"><b>${r[0]}</b></td><td class="de">${r[1]}</td><td class="de" style="color:${se?'#ff8a5b':'#4fd1c5'}">${r[2]}</td><td style="color:${se?'#ff8a5b':'#4fd1c5'};font-weight:700">${r[3]}</td><td>${r[4]}</td></tr>`;});
+document.getElementById('tblIrr').innerHTML=h;
+
+const plural=[
+ ['-e','Đa số giống ĐỰC, một số trung','der Tisch → die Tisch<b>e</b> · der Tag → die Tag<b>e</b>'],
+ ['-e + Umlaut','Một số đực/cái đổi nguyên âm','der Stuhl → die St<b>ü</b>hle · die Stadt → die St<b>ä</b>dte'],
+ ['-er (+ Umlaut)','Nhiều giống TRUNG','das Kind → die Kind<b>er</b> · das Buch → die B<b>ü</b>cher'],
+ ['-(e)n','Đa số giống CÁI','die Frau → die Frau<b>en</b> · die Blume → die Blume<b>n</b>'],
+ ['-s','Từ mượn, kết thúc nguyên âm','das Auto → die Auto<b>s</b> · das Hobby → die Hobby<b>s</b>'],
+ ['- (không đổi)','Đực/trung tận cùng -er, -en, -el','der Lehrer → die Lehrer · der Apfel → die <b>Ä</b>pfel']
+];
+let hp='<tr><th>Đuôi</th><th>Thường gặp ở</th><th>Ví dụ</th></tr>';
+plural.forEach(r=>hp+=`<tr><td><b style="color:var(--p);font-size:15px">${r[0]}</b></td><td>${r[1]}</td><td class="de">${r[2]}</td></tr>`);
+document.getElementById('tblPlural').innerHTML=hp;
+
+const modal=[
+ ['ich','kann','muss','will','soll','darf','möchte'],
+ ['du','kannst','musst','willst','sollst','darfst','möchtest'],
+ ['er/sie/es','kann','muss','will','soll','darf','möchte'],
+ ['wir','können','müssen','wollen','sollen','dürfen','möchten'],
+ ['ihr','könnt','müsst','wollt','sollt','dürft','möchtet'],
+ ['sie/Sie','können','müssen','wollen','sollen','dürfen','möchten']
+];
+let hm='<tr><th>—</th><th>können<br><small>có thể</small></th><th>müssen<br><small>phải</small></th><th>wollen<br><small>muốn</small></th><th>sollen<br><small>nên</small></th><th>dürfen<br><small>được phép</small></th><th>möchten<br><small>muốn</small></th></tr>';
+modal.forEach((r,ri)=>{hm+='<tr>'+r.map((c,ci)=>ci===0?`<td><b>${c}</b></td>`:`<td class="de"${(ri===0||ri===2)?' style="color:#ffd166"':''}>${c}</td>`).join('')+'</tr>';});
+document.getElementById('tblModal').innerHTML=hm;
+
+/* ---------- VOCAB + ANKI ---------- */
+const vocabDB=[
+ ['K1 · Guten Tag! (Chào hỏi & giới thiệu)',[['heißen','tên là'],['kommen','đến'],['wohnen','sống/ở'],['lernen','học'],['sprechen','nói'],['buchstabieren','đánh vần'],['grüßen','chào'],['fragen','hỏi'],['sagen','nói rằng'],['hören','nghe'],['lesen','đọc'],['verstehen','hiểu'],['der Name, -n','tên'],['der Vorname, -n','tên gọi'],['der Nachname, -n','họ'],['das Land, Länder','đất nước'],['die Sprache, -n','ngôn ngữ'],['die Stadt, Städte','thành phố'],['die Adresse, -n','địa chỉ'],['die Telefonnummer, -n','số điện thoại'],['die Handynummer, -n','số di động'],['die Zahl, -en','con số'],['die Person, -en','người'],['Frau','bà/cô'],['Herr','ông'],['guten Tag','chào (ban ngày)'],['guten Morgen','chào buổi sáng'],['guten Abend','chào buổi tối'],['gute Nacht','chúc ngủ ngon'],['hallo','xin chào'],['tschüs','tạm biệt'],['auf Wiedersehen','tạm biệt'],['bis bald','hẹn sớm gặp lại'],['danke','cảm ơn'],['bitte','làm ơn/xin'],['ja','vâng'],['nein','không'],['Deutsch','tiếng Đức'],['Englisch','tiếng Anh'],['Deutschland','nước Đức'],['Österreich','nước Áo'],['die Schweiz','Thụy Sĩ'],['null','0'],['eins','1'],['zwei','2'],['drei','3'],['vier','4'],['fünf','5'],['sechs','6'],['sieben','7'],['acht','8'],['neun','9'],['zehn','10'],['elf','11'],['zwölf','12']]],
+ ['K2 · Freunde, Kollegen und ich (Bạn bè & nghề nghiệp)',[['der Freund, -e','bạn (nam)'],['die Freundin, -nen','bạn (nữ)'],['der Kollege, -n','đồng nghiệp (nam)'],['die Kollegin, -nen','đồng nghiệp (nữ)'],['die Leute','mọi người'],['das Hobby, -s','sở thích'],['die Musik','âm nhạc'],['fotografieren','chụp ảnh'],['joggen','chạy bộ'],['singen','hát'],['tanzen','nhảy'],['kochen','nấu ăn'],['reisen','du lịch'],['schwimmen','bơi'],['spielen','chơi'],['lieben','yêu'],['gern','thích'],['oft','thường xuyên'],['der Beruf, -e','nghề nghiệp'],['der Arzt, Ärzte','bác sĩ (nam)'],['die Ärztin, -nen','bác sĩ (nữ)'],['der Lehrer, -','giáo viên (nam)'],['die Lehrerin, -nen','giáo viên (nữ)'],['der Student, -en','sinh viên'],['der Ingenieur, -e','kỹ sư'],['der Kellner, -','bồi bàn'],['der Verkäufer, -','nhân viên bán hàng'],['der Koch, Köche','đầu bếp'],['der Computer, -','máy tính'],['das Auto, -s','ô tô'],['das Buch, Bücher','quyển sách'],['das Geld','tiền'],['die Firma, Firmen','công ty'],['die Schule, -n','trường học'],['der Tag, -e','ngày'],['die Woche, -n','tuần'],['die Stunde, -n','giờ/tiết'],['das Jahr, -e','năm'],['der Montag','thứ Hai'],['der Dienstag','thứ Ba'],['der Mittwoch','thứ Tư'],['der Donnerstag','thứ Năm'],['der Freitag','thứ Sáu'],['der Samstag','thứ Bảy'],['der Sonntag','Chủ Nhật'],['das Wochenende, -n','cuối tuần'],['arbeiten','làm việc'],['warten','chờ'],['toll','tuyệt'],['lustig','vui'],['zwanzig','20'],['dreißig','30'],['hundert','100'],['tausend','1000']]],
+ ['K3 · In Hamburg (Thành phố & chỉ đường)',[['die Stadttour, -en','tour thành phố'],['der Bahnhof, Bahnhöfe','nhà ga'],['der Hafen, Häfen','bến cảng'],['die Kirche, -n','nhà thờ'],['das Rathaus, Rathäuser','tòa thị chính'],['der Turm, Türme','tháp'],['der Fluss, Flüsse','dòng sông'],['die Brücke, -n','cây cầu'],['das Meer, -e','biển'],['der See, -n','hồ'],['das Hotel, -s','khách sạn'],['das Konzert, -e','buổi hòa nhạc'],['das Theater, -','nhà hát'],['der Film, -e','phim'],['der Park, -s','công viên'],['der Markt, Märkte','chợ'],['das Haus, Häuser','ngôi nhà'],['der Bus, -se','xe buýt'],['die U-Bahn, -en','tàu điện ngầm'],['die S-Bahn, -en','tàu ngoại ô'],['die Straßenbahn, -en','tàu điện'],['das Flugzeug, -e','máy bay'],['das Fahrrad, Fahrräder','xe đạp'],['die Fahrkarte, -n','vé xe'],['der Weg, -e','đường đi'],['zu Fuß','đi bộ'],['links','trái'],['rechts','phải'],['geradeaus','đi thẳng'],['der Meter, -','mét'],['der Euro, -s','euro'],['hoch','cao'],['lang','dài'],['breit','rộng'],['schön','đẹp'],['interessant','thú vị'],['finden','tìm thấy'],['der Monat, -e','tháng'],['der Januar','tháng Một'],['der Frühling','mùa xuân'],['der Sommer','mùa hè'],['der Herbst','mùa thu'],['der Winter','mùa đông'],['die Jahreszeit, -en','mùa']]],
+ ['K4 · Guten Appetit! (Ăn uống)',[['das Frühstück','bữa sáng'],['das Mittagessen','bữa trưa'],['das Abendessen','bữa tối'],['das Essen','đồ ăn'],['das Lebensmittel, -','thực phẩm'],['das Brot, -e','bánh mì'],['das Brötchen, -','bánh mì cuộn'],['das Ei, Eier','trứng'],['die Butter','bơ'],['der Käse','phô mai'],['die Wurst, Würste','xúc xích'],['der Schinken','giăm bông'],['das Fleisch','thịt'],['der Fisch, -e','cá'],['das Hähnchen, -','thịt gà'],['das Gemüse','rau'],['das Obst','trái cây'],['der Apfel, Äpfel','táo'],['die Banane, -n','chuối'],['die Tomate, -n','cà chua'],['die Gurke, -n','dưa chuột'],['die Kartoffel, -n','khoai tây'],['die Zwiebel, -n','hành'],['der Salat, -e','salad'],['die Suppe, -n','súp'],['der Reis','cơm/gạo'],['die Pizza, -s','pizza'],['der Kuchen, -','bánh ngọt'],['die Schokolade','sô-cô-la'],['die Marmelade, -n','mứt'],['der Joghurt','sữa chua'],['die Milch','sữa'],['das Wasser','nước'],['der Kaffee','cà phê'],['der Tee','trà'],['der Saft, Säfte','nước ép'],['das Getränk, -e','đồ uống'],['das Salz','muối'],['der Zucker','đường'],['essen','ăn'],['trinken','uống'],['kaufen','mua'],['einkaufen','đi mua sắm'],['kosten','có giá'],['schmecken','có vị/ngon'],['der Supermarkt, Supermärkte','siêu thị'],['die Bäckerei, -en','tiệm bánh'],['lecker','ngon'],['süß','ngọt'],['teuer','đắt']]],
+ ['K5 · Alltag und Familie (Sinh hoạt & gia đình)',[['der Alltag','đời thường'],['aufstehen','thức dậy'],['frühstücken','ăn sáng'],['duschen','tắm vòi sen'],['arbeiten','làm việc'],['treffen','gặp'],['besuchen','thăm'],['telefonieren','gọi điện'],['die Familie, -n','gia đình'],['die Eltern','bố mẹ'],['der Vater, Väter','bố'],['die Mutter, Mütter','mẹ'],['der Sohn, Söhne','con trai'],['die Tochter, Töchter','con gái'],['der Bruder, Brüder','anh/em trai'],['die Schwester, -n','chị/em gái'],['das Kind, -er','đứa trẻ'],['die Geschwister','anh chị em'],['die Großeltern','ông bà'],['der Opa, -s','ông (thân mật)'],['die Oma, -s','bà (thân mật)'],['der Onkel, -','chú/bác'],['der Hund, -e','con chó'],['die Uhr, -en','đồng hồ/giờ'],['die Uhrzeit, -en','giờ giấc'],['das Viertel, -','15 phút (một phần tư)'],['halb','rưỡi'],['früh','sớm'],['spät','muộn'],['der Geburtstag, -e','sinh nhật'],['der Kalender, -','lịch'],['das Spiel, -e','trò chơi'],['ledig','độc thân'],['verheiratet','đã kết hôn'],['krank','ốm'],['müssen','phải'],['können','có thể'],['wollen','muốn'],['die Hausaufgabe, -n','bài tập về nhà'],['pünktlich','đúng giờ'],['die Verspätung, -en','sự trễ giờ'],['entschuldigen','xin lỗi']]],
+ ['K6 · Zeit mit Freunden (Vui chơi cùng bạn)',[['feiern','ăn mừng'],['das Fest, -e','lễ hội'],['die Party, -s','tiệc'],['einladen','mời'],['die Einladung, -en','lời mời'],['das Geschenk, -e','món quà'],['schenken','tặng'],['die Überraschung, -en','bất ngờ'],['der Ausflug, Ausflüge','chuyến đi chơi'],['das Picknick, -s','dã ngoại'],['grillen','nướng BBQ'],['wandern','đi bộ đường dài'],['klettern','leo núi'],['die Freizeit','thời gian rảnh'],['abholen','đi đón'],['mitbringen','mang theo'],['mitkommen','đi cùng'],['anrufen','gọi điện'],['anfangen','bắt đầu'],['beginnen','bắt đầu'],['schicken','gửi'],['das Eis','kem'],['die Speisekarte, -n','thực đơn'],['bestellen','gọi món'],['bezahlen','trả tiền'],['zahlen','thanh toán'],['das Trinkgeld','tiền boa'],['der Teller, -','đĩa'],['die Tasse, -n','tách'],['das Glas, Gläser','cốc'],['die Gabel, -n','nĩa'],['der Löffel, -','thìa'],['das Messer, -','dao'],['die Serviette, -n','khăn ăn'],['der Hunger','cơn đói'],['der Durst','cơn khát'],['das Wetter','thời tiết'],['warm','ấm'],['kalt','lạnh'],['die Sonne','mặt trời'],['der Regen','mưa'],['das Kaffeehaus, -häuser','quán cà phê'],['die Kneipe, -n','quán bar'],['der Biergarten, -gärten','vườn bia'],['die Nacht, Nächte','đêm'],['laufen','chạy/đi bộ']]],
+ ['K7 · Arbeitsalltag (Ngày làm việc)',[['der Arbeitsalltag','ngày làm việc'],['die Arbeit','công việc'],['der Termin, -e','cuộc hẹn'],['das Praktikum, Praktika','thực tập'],['der Chef, -s','sếp (nam)'],['die Chefin, -nen','sếp (nữ)'],['der Mitarbeiter, -','nhân viên/đồng nghiệp'],['der Nachbar, -n','hàng xóm'],['das Paket, -e','kiện hàng'],['die Pause, -n','giờ nghỉ'],['die Mittagspause, -n','nghỉ trưa'],['das Büro, -s','văn phòng'],['die Bank, -en','ngân hàng'],['die Post','bưu điện'],['die Kreditkarte, -n','thẻ tín dụng'],['das Konto, Konten','tài khoản'],['bar','tiền mặt'],['überweisen','chuyển khoản'],['holen','lấy/mang đến'],['annehmen','nhận'],['mitnehmen','mang theo'],['erklären','giải thích'],['bedeuten','có nghĩa là'],['reden','nói chuyện'],['diskutieren','thảo luận'],['der Brief, -e','lá thư'],['die E-Mail, -s','email'],['der Absender, -','người gửi'],['der Empfänger, -','người nhận'],['die Unterschrift, -en','chữ ký'],['der Drucker, -','máy in'],['drucken','in'],['öffnen','mở'],['speichern','lưu'],['das Passwort, -wörter','mật khẩu'],['das WLAN','wifi'],['der Akku, -s','pin'],['leer','hết/trống'],['der Kontakt, -e','liên hệ'],['der Kunde, -n','khách hàng'],['nett','tốt bụng'],['freundlich','thân thiện'],['langweilig','chán'],['schwer','khó/nặng'],['gestern','hôm qua'],['später','muộn hơn'],['nach Hause','về nhà']]],
+ ['K8 · Fit und gesund (Sức khỏe)',[['gesund','khỏe mạnh'],['fit','sung sức'],['krank','ốm'],['leben','sống'],['der Sport','thể thao'],['sportlich','thể thao/năng động'],['aktiv','năng động'],['müde','mệt'],['faul','lười'],['hungrig','đói'],['die Süßigkeit, -en','đồ ngọt'],['der Körper, -','cơ thể'],['der Kopf, Köpfe','đầu'],['das Gesicht, -er','khuôn mặt'],['das Auge, -n','mắt'],['die Nase, -n','mũi'],['der Mund, Münder','miệng'],['das Ohr, -en','tai'],['das Haar, -e','tóc'],['der Hals, Hälse','cổ'],['der Arm, -e','cánh tay'],['die Hand, Hände','bàn tay'],['der Finger, -','ngón tay'],['der Bauch, Bäuche','bụng'],['der Rücken, -','lưng'],['das Bein, -e','chân'],['der Fuß, Füße','bàn chân'],['das Knie, -','đầu gối'],['der Zahn, Zähne','răng'],['wehtun','đau'],['die Kopfschmerzen','đau đầu'],['die Bauchschmerzen','đau bụng'],['das Fieber','sốt'],['der Husten','ho'],['der Schnupfen','sổ mũi'],['erkältet','bị cảm'],['der Arzt, Ärzte','bác sĩ'],['die Apotheke, -n','hiệu thuốc'],['das Medikament, -e','thuốc'],['die Tablette, -n','viên thuốc'],['das Rezept, -e','đơn thuốc'],['sollen','nên'],['dürfen','được phép'],['nehmen','uống/lấy'],['schlafen','ngủ'],['gute Besserung','chúc chóng khỏe']]],
+ ['K9 · Meine Wohnung (Nhà ở)',[['die Wohnung, -en','căn hộ'],['das Haus, Häuser','ngôi nhà'],['das Zimmer, -','phòng'],['das Wohnzimmer, -','phòng khách'],['das Schlafzimmer, -','phòng ngủ'],['das Arbeitszimmer, -','phòng làm việc'],['das Kinderzimmer, -','phòng trẻ em'],['die Küche, -n','bếp'],['das Bad, Bäder','phòng tắm'],['die Toilette, -n','nhà vệ sinh'],['der Flur, -e','hành lang'],['der Balkon, -e','ban công'],['die Terrasse, -n','sân thượng'],['der Garten, Gärten','vườn'],['die Möbel','đồ nội thất'],['der Tisch, -e','bàn'],['der Schreibtisch, -e','bàn làm việc'],['der Stuhl, Stühle','ghế'],['der Sessel, -','ghế bành'],['das Sofa, -s','sô-pha'],['das Bett, -en','giường'],['der Schrank, Schränke','tủ'],['das Regal, -e','kệ'],['die Lampe, -n','đèn'],['der Teppich, -e','thảm'],['der Kühlschrank, -schränke','tủ lạnh'],['der Herd, -e','bếp lò'],['die Waschmaschine, -n','máy giặt'],['der Fernseher, -','tivi'],['die Tür, -en','cửa'],['das Fenster, -','cửa sổ'],['die Pflanze, -n','cây cảnh'],['das Bild, -er','bức tranh'],['hell','sáng'],['dunkel','tối'],['gemütlich','ấm cúng'],['günstig','giá tốt'],['die Miete, -n','tiền thuê'],['der Vermieter, -','chủ nhà'],['umziehen','chuyển nhà'],['die Farbe, -n','màu sắc'],['weiß','trắng'],['schwarz','đen'],['rot','đỏ'],['blau','xanh dương'],['grün','xanh lá'],['gelb','vàng']]],
+ ['K10 · Studium und Beruf (Học & nghề)',[['das Studium','việc học đại học'],['studieren','học đại học'],['der Unterricht','tiết học'],['die Prüfung, -en','kỳ thi'],['das Semester, -','học kỳ'],['der Beruf, -e','nghề nghiệp'],['der Job, -s','công việc'],['der Arbeitsplatz, -plätze','nơi làm việc'],['die Stelle, -n','vị trí làm'],['die Bewerbung, -en','đơn xin việc'],['verdienen','kiếm tiền'],['arbeitslos','thất nghiệp'],['der Künstler, -','nghệ sĩ'],['der Professor, Professoren','giáo sư'],['der Sekretär, -e','thư ký'],['das Kaufhaus, -häuser','trung tâm thương mại'],['die Werkstatt, -stätten','xưởng'],['die Baustelle, -n','công trường'],['das Internet','internet'],['das Profil, -e','hồ sơ'],['der Anruf, -e','cuộc gọi'],['melden (sich)','trả lời (điện thoại)'],['besetzt','máy bận'],['fliegen','bay'],['der Spaziergang, -gänge','đi dạo'],['die Nachrichten','tin tức'],['das Ende','sự kết thúc'],['der Anfang, Anfänge','sự bắt đầu'],['berühmt','nổi tiếng'],['verkaufen','bán'],['die Ware, -n','hàng hóa'],['der Weihnachtsmarkt, -märkte','chợ Giáng sinh'],['die Veranstaltung, -en','sự kiện'],['stattfinden','diễn ra'],['fleißig','chăm chỉ'],['das Perfekt','thì hoàn thành'],['gefahren','đã đi (Perfekt)'],['gegessen','đã ăn'],['gelesen','đã đọc'],['gearbeitet','đã làm việc'],['gegangen','đã đi (bộ)'],['früher','trước kia']]],
+ ['K11 · Die Jacke gefällt mir! (Quần áo & mua sắm)',[['die Kleidung','quần áo'],['die Jacke, -n','áo khoác'],['die Hose, -n','quần dài'],['die Jeans, -','quần jean'],['das Hemd, -en','áo sơ mi'],['die Bluse, -n','áo blouse'],['das T-Shirt, -s','áo phông'],['der Pullover, -','áo len'],['das Kleid, -er','váy đầm'],['der Rock, Röcke','chân váy'],['der Anzug, Anzüge','com-lê'],['der Mantel, Mäntel','áo măng-tô'],['die Mütze, -n','mũ len'],['der Hut, Hüte','mũ'],['der Schal, -s','khăn quàng'],['die Krawatte, -n','cà vạt'],['der Schuh, -e','giày'],['der Stiefel, -','bốt'],['die Tasche, -n','túi xách'],['gefallen','làm hài lòng (thích)'],['passen','vừa vặn'],['stehen','hợp (với ai)'],['tragen','mặc'],['anprobieren','thử đồ'],['anziehen','mặc vào'],['ausziehen','cởi ra'],['kaufen','mua'],['shoppen','mua sắm'],['umtauschen','đổi hàng'],['empfehlen','gợi ý'],['der Laden, Läden','cửa hàng'],['das Geschäft, -e','cửa hàng'],['die Kasse, -n','quầy thu ngân'],['der Preis, -e','giá'],['teuer','đắt'],['billig','rẻ'],['eng','chật'],['weit','rộng'],['kaputt','hỏng'],['bequem','thoải mái'],['die Mode, -n','thời trang'],['welcher','cái nào'],['dieser','cái này'],['mir','với tôi'],['dir','với bạn']]],
+ ['K12 · Ab in den Urlaub! (Du lịch & thời tiết)',[['der Urlaub, -e','kỳ nghỉ'],['die Reise, -n','chuyến đi'],['reisen','du lịch'],['der Campingurlaub','nghỉ cắm trại'],['der Stadturlaub','nghỉ ở thành phố'],['der Badeurlaub','nghỉ tắm biển'],['das Zelt, -e','lều'],['der Schlafsack, -säcke','túi ngủ'],['der Koffer, -','vali'],['der Rucksack, -säcke','ba lô'],['der Reiseführer, -','sách hướng dẫn'],['der Stadtplan, -pläne','bản đồ thành phố'],['der Regenschirm, -e','ô/dù'],['die Sonnenbrille, -n','kính râm'],['die Sonnencreme','kem chống nắng'],['die Badehose, -n','quần bơi'],['der Badeanzug, -anzüge','đồ bơi nữ'],['der Bikini, -s','bikini'],['das Handtuch, -tücher','khăn tắm'],['der Strand, Strände','bãi biển'],['das Meer, -e','biển'],['die Insel, -n','hòn đảo'],['die Berge','núi'],['der Zug, Züge','tàu hỏa'],['das Flugzeug, -e','máy bay'],['fahren','đi (xe)'],['fliegen','bay'],['einsteigen','lên xe'],['umsteigen','đổi chuyến'],['aussteigen','xuống xe'],['die Haltestelle, -n','trạm dừng'],['die Tram, -s','tàu điện'],['besichtigen','tham quan'],['das Museum, Museen','bảo tàng'],['die Altstadt','phố cổ'],['das Wetter','thời tiết'],['die Sonne','mặt trời'],['der Regen','mưa'],['regnen','trời mưa'],['scheinen','chiếu sáng'],['schneien','tuyết rơi'],['der Wind','gió'],['die Wolke, -n','mây'],['warm','ấm'],['kalt','lạnh'],['der Grad','độ'],['zuerst','trước tiên'],['dann','sau đó'],['danach','tiếp đó'],['zum Schluss','cuối cùng']]]
+];
+const vlist=document.getElementById('vocabList');let vtotal=0;
+vocabDB.forEach(([theme,words])=>{
+  vtotal+=words.length;
+  let rows=words.map(w=>`<div class="r"><span class="vi-de">${w[0]}</span><span class="vi-vi">${w[1]}</span></div>`).join('');
+  vlist.insertAdjacentHTML('beforeend',`<div class="vtheme">📂 ${theme} <span style="font-size:12px;color:var(--muted);font-weight:400">(${words.length})</span></div><div class="vrow">${rows}</div>`);
+});
+document.getElementById('vCount').textContent=vtotal;
+function exportAnki(){
+  let lines=[];
+  vocabDB.forEach(([theme,words])=>words.forEach(w=>lines.push(w[0]+'\t'+w[1])));
+  const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='Anki_Deutsch_A1.txt';document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- TEST: Lesen r/f + Sprachbausteine ---------- */
+const testRF=[
+ ['„Der Supermarkt ist von 8 bis 20 Uhr geöffnet." → Der Supermarkt öffnet um 8 Uhr.','richtig'],
+ ['„Bitte nicht rauchen!" → Hier darf man rauchen.','falsch'],
+ ['„Der Zug nach Berlin fährt um 14:30." → Der Zug kommt um 14:30 in Berlin an.','falsch'],
+ ['„Anna wohnt in Köln und arbeitet bei einer Bank." → Anna arbeitet bei einer Bank.','richtig'],
+ ['„Das Museum ist montags geschlossen." → Am Montag kann man ins Museum gehen.','falsch']
+];
+let rf='';
+testRF.forEach((t,i)=>{rf+=`<div class="tq"><div class="qq">${i+1}. ${t[0]}</div>
+  <div class="rf"><button onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')">richtig</button>
+  <button onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')">falsch</button></div>
+  <div class="ans">Đáp án: <b>${t[1]}</b></div></div>`;});
+document.getElementById('testRF').innerHTML=rf;
+
+const testGap=[
+ ['Ich komme ___ Vietnam.','aus','(Herkunft → aus)'],
+ ['Wir fahren ___ Berlin.','nach','(thành phố → nach)'],
+ ['Das Buch liegt auf ___ Tisch.','dem','(Wo? → Dativ)'],
+ ['Ich habe ___ Bruder.','einen','(Akkusativ đực)'],
+ ['___ Montag habe ich frei.','Am','(thứ → am)']
+];
+let gap='';
+testGap.forEach((t,i)=>{gap+=`<div class="tq"><div class="qq">${i+1}. ${t[0].replace('___','<b style="color:var(--p)">____</b>')}</div>
+  <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Xem đáp án</button>
+  <div class="ans"><b>${t[1]}</b> ${t[2]}</div></div>`;});
+document.getElementById('testGap').innerHTML=gap;
 </script>
 </body>
 </html>
