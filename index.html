@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập ngữ pháp A1 — Netzwerk neu (Kapitel 1–12)</title>
+<style>
+  :root{
+    --bg:#0f1226; --bg2:#171a35; --card:#1e2148; --card2:#252a5c;
+    --ink:#eef0ff; --muted:#a6abdc; --line:#33386f;
+    --v:#ff8a5b; --a:#4fd1c5; --k:#9b8cff; --p:#ffd166; --s:#74c0fc; --pr:#f783ac; --x:#69db7c;
+    --good:#69db7c; --warn:#ffd166; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#0f1226,#141735 60%,#0f1226);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 80px}
+  header.top{text-align:center;padding:34px 16px 18px}
+  header.top .badge{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:16px}
+  header.top h1{margin:6px 0 8px;font-size:clamp(24px,4.4vw,38px);line-height:1.15}
+  header.top p.sub{color:var(--muted);max-width:680px;margin:0 auto;font-size:15px}
+  .principle{max-width:760px;margin:22px auto 0;background:linear-gradient(135deg,rgba(255,138,91,.14),rgba(155,140,255,.12));
+    border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:14.5px}
+  .principle b{color:var(--v)}
+
+  /* nav */
+  nav.tabs{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    padding:12px;margin:26px 0 22px;background:rgba(15,18,38,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px}
+  nav.tabs button{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:13.5px;font-weight:600;
+    padding:8px 14px;border-radius:999px;cursor:pointer;transition:.18s}
+  nav.tabs button:hover{color:var(--ink);border-color:#5560b5}
+  nav.tabs button.active{background:linear-gradient(135deg,var(--k),var(--s));color:#0f1226;border-color:transparent}
+
+  section.panel{display:none;animation:fade .35s ease}
+  section.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h2.title{font-size:22px;margin:6px 0 4px}
+  p.lead{color:var(--muted);margin:0 0 20px;font-size:14.5px}
+
+  /* grammar flow cards */
+  .grid{display:grid;gap:14px}
+  .g7{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .node{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent,#9b8cff);
+    border-radius:14px;padding:16px;cursor:pointer;transition:.18s;position:relative}
+  .node:hover{transform:translateY(-3px);border-color:#5560b5;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .node .num{position:absolute;top:12px;right:14px;font-size:12px;color:var(--muted);font-weight:700}
+  .node h3{margin:0 0 4px;font-size:16.5px;display:flex;align-items:center;gap:8px}
+  .node .de{font-size:12.5px;color:var(--muted);font-style:italic}
+  .node .pts{margin:10px 0 0;font-size:13px;color:var(--ink)}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block;background:var(--accent,#9b8cff);flex:none}
+
+  /* detail accordion body */
+  .detail{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .node.open .detail{display:block}
+  .node.open{cursor:default}
+  .rule{margin:10px 0}
+  .rule .rl{font-weight:700;font-size:13.5px;color:var(--p);margin-bottom:3px}
+  .ex{background:#11142e;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;font-size:14px}
+  .ex .de{color:#fff;font-style:normal}
+  .ex .vi{color:var(--muted);font-size:13px}
+  .hl-v{color:var(--v);font-weight:700}.hl-a{color:var(--a);font-weight:700}.hl-k{color:var(--k);font-weight:700}
+  .hl-d{color:var(--s);font-weight:700}.hl-p{color:var(--p);font-weight:700}.hl-pr{color:var(--pr);font-weight:700}
+  table.mini{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}
+  table.mini th,table.mini td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+  table.mini th{background:#11142e;color:var(--muted);font-weight:600}
+
+  /* topics */
+  .topic{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .topic .head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+  .topic .head:hover{background:var(--card2)}
+  .kap{flex:none;font-size:11px;font-weight:700;color:#0f1226;background:var(--x);padding:3px 9px;border-radius:999px}
+  .topic .head h3{margin:0;font-size:15.5px;flex:1}
+  .topic .head .de{color:var(--muted);font-size:12.5px;font-style:italic}
+  .topic .head .chev{transition:.2s;color:var(--muted)}
+  .topic.open .chev{transform:rotate(180deg)}
+  .topic .body{display:none;padding:0 16px 16px}
+  .topic.open .body{display:block}
+  .gram-tag{display:inline-block;background:rgba(79,209,197,.14);border:1px solid rgba(79,209,197,.4);color:var(--a);
+    font-size:12px;padding:3px 9px;border-radius:8px;margin:3px 5px 3px 0}
+  .vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .word{background:#11142e;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px}
+  .word.der{border-left:3px solid var(--s)}.word.die{border-left:3px solid var(--pr)}
+  .word.das{border-left:3px solid var(--x)}.word.vb{border-left:3px solid var(--v)}
+  .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:12px 0 4px}
+
+  /* errors */
+  .err{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:11px;display:flex;gap:14px}
+  .err .n{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,107,107,.16);color:var(--bad);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+  .err h4{margin:0 0 6px;font-size:15px}
+  .err .cmp{font-size:14px}
+  .wrong{color:var(--bad);text-decoration:line-through;text-decoration-color:rgba(255,107,107,.6)}
+  .right{color:var(--good);font-weight:600}
+
+  /* schedule */
+  .days{display:grid;gap:10px}
+  .day{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .day .d{flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--k),var(--s));
+    color:#0f1226;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .day .t{font-size:14.5px}
+  .day .t b{color:var(--p)}
+  .recall{max-width:780px;margin:0 0 18px;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.3);
+    border-radius:12px;padding:13px 16px;font-size:14px}
+
+  /* quiz */
+  .quiz{max-width:640px;margin:0 auto}
+  .card3d{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;min-height:200px;
+    display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;position:relative}
+  .card3d .q{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+  .card3d .front{font-size:20px;font-weight:600}
+  .card3d .back{display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+  .card3d.flipped .back{display:block}
+  .card3d .tap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted)}
+  .qbar{display:flex;justify-content:space-between;align-items:center;margin:16px 0;gap:10px}
+  .qbar .count{color:var(--muted);font-size:13px}
+  .btn{background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:9px 18px;border-radius:10px;
+    cursor:pointer;font-size:14px;font-weight:600;transition:.15s}
+  .btn:hover{border-color:#5560b5}
+  .btn.primary{background:linear-gradient(135deg,var(--k),var(--s));color:#0f1226;border:none}
+  .cat-pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+  .cat-pick button{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);cursor:pointer}
+  .cat-pick button.on{background:var(--p);color:#0f1226;border-color:transparent;font-weight:700}
+
+  /* combine / flow diagrams */
+  .flowcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;margin-bottom:18px}
+  .flowcard h3{margin:0 0 2px;font-size:16px}
+  .flowcard .cap{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .svgwrap{width:100%;overflow-x:auto}
+  .svgwrap svg{display:block;min-width:520px;width:100%;height:auto}
+  .formula{font-size:14px;background:#11142e;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:4px 0 12px;line-height:1.9}
+  .chip{display:inline-block;border-radius:7px;padding:2px 9px;margin:2px 2px;font-weight:700;font-size:13px;color:#0f1226}
+  .c-sub{background:#74c0fc}.c-verb{background:#ff8a5b}.c-akk{background:#9b8cff}.c-end{background:#ffd166}.c-dat{background:#4fd1c5}.c-w{background:#f783ac}
+  .arrow{color:var(--muted);font-weight:700;margin:0 3px}
+
+  /* builder */
+  .build{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .build .bh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .build .bh .tag{font-size:11px;font-weight:700;color:#0f1226;background:var(--p);padding:3px 9px;border-radius:999px}
+  .build h3{margin:0;font-size:15.5px}
+  .build .pat{color:var(--muted);font-size:13px;margin:6px 0 12px;font-family:monospace}
+  .slots{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:12px}
+  .slots .fixed{font-size:15px;color:var(--ink);font-weight:600}
+  .slots select{background:#11142e;color:#fff;border:1px solid #5560b5;border-radius:9px;padding:7px 9px;font-size:14px;cursor:pointer;font-weight:600}
+  .slots select:focus{outline:2px solid var(--s)}
+  .output{display:flex;align-items:flex-start;gap:10px;background:linear-gradient(135deg,rgba(105,219,124,.12),rgba(79,209,197,.1));
+    border:1px solid rgba(105,219,124,.35);border-radius:12px;padding:13px 15px}
+  .output .de{font-size:17px;font-weight:700;color:#fff}
+  .output .vi{font-size:13px;color:var(--muted);margin-top:3px}
+  .output .ic{font-size:20px;flex:none}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:9px}
+  .hint b{color:var(--p)}
+
+  /* preposition tab */
+  .ptag{display:inline-block;font-size:11px;font-weight:700;color:#0f1226;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+  .pt-time{background:#ffd166}.pt-move{background:#ff8a5b}.pt-static{background:#4fd1c5}.pt-wx{background:#9b8cff}.pt-con{background:#74c0fc}
+  table.full{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:13.5px}
+  table.full th,table.full td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  table.full th{background:#11142e;color:var(--muted);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  table.full td b{color:var(--p)}
+  table.full .de{color:#fff}
+  table.full tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+  .qword{font-weight:800}
+  .qwo{color:#4fd1c5}.qwohin{color:#ff8a5b}
+  /* spatial grid */
+  .spatial{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 6px}
+  .scene{background:#11142e;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+  .scene svg{width:100%;height:96px}
+  .scene .pn{font-weight:800;font-size:15px;color:#fff;margin-top:2px}
+  .scene .pvi{font-size:11.5px;color:var(--muted)}
+  .scene .pex{font-size:11.5px;color:#a6abdc;margin-top:5px;line-height:1.5}
+  .scene .pex .d{color:#4fd1c5}.scene .pex .h{color:#ff8a5b}
+  .keybox{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 16px;margin:10px 0 18px;font-size:13.5px}
+  .keybox b{font-size:15px}
+
+  /* modal */
+  .node .hint-open{position:absolute;bottom:10px;right:14px;font-size:11.5px;color:var(--muted);opacity:.8}
+  #overlay{position:fixed;inset:0;background:rgba(7,9,22,.72);backdrop-filter:blur(4px);z-index:200;
+    display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+  #overlay.show{display:flex;animation:fade .2s ease}
+  .modal{background:linear-gradient(165deg,#1c2048,#161a38);border:1px solid var(--line);
+    border-top:5px solid var(--accent,#9b8cff);border-radius:18px;max-width:680px;width:100%;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .24s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .modal .mhead{display:flex;align-items:center;gap:12px;padding:18px 22px 14px;position:sticky;top:0;
+    background:linear-gradient(165deg,#1c2048,#1a1e40);border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
+  .modal .mhead .dot{width:14px;height:14px}
+  .modal .mhead h3{margin:0;font-size:19px;flex:1}
+  .modal .mhead .de2{font-size:13px;color:var(--muted);font-style:italic;font-weight:400;margin-left:4px}
+  .modal .mclose{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#11142e;
+    color:var(--ink);font-size:18px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s}
+  .modal .mclose:hover{border-color:#5560b5;background:#1b1f44}
+  .modal .mbody{padding:6px 22px 24px}
+  .modal .mbody .rule:first-child{margin-top:8px}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0 4px;font-size:12.5px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  @media(max-width:560px){.node .num{position:static;display:block;margin-bottom:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="badge">Netzwerk neu A1 · Kapitel 1–12 · khung Goethe A1</div>
+    <h1>Hệ thống ôn tập ngữ pháp A1</h1>
+    <p class="sub">Bạn đã học hết 12 Kapitel — đã gặp <b>toàn bộ</b> ngữ pháp A1 nhưng còn rải rác. Trang này gom lại thành hệ thống và giúp bạn chuyển từ "nhận ra" sang "tự dùng được".</p>
+    <div class="principle">
+      <b>Nguyên tắc cốt lõi:</b> ôn ngữ pháp A1 KHÔNG phải đọc lại quy tắc, mà là <b>tự đặt câu</b> cho từng điểm. Che quy tắc lại → tự nói + viết 2 câu của riêng bạn (active recall) → mở sách đối chiếu. Luôn tạo output.
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="active" data-tab="flow">🧩 7 nhóm ngữ pháp</button>
+    <button data-tab="topics">📖 12 Kapitel (sách)</button>
+    <button data-tab="combine">🔀 Sơ đồ kết hợp</button>
+    <button data-tab="prep">📐 Giới từ chi tiết</button>
+    <button data-tab="builder">🧰 Ghép câu</button>
+    <button data-tab="errors">⚠️ 8 lỗi hay gặp</button>
+    <button data-tab="plan">🗓️ Lịch ôn 7 ngày</button>
+    <button data-tab="quiz">🎴 Tự kiểm tra</button>
+  </nav>
+
+  <!-- ============ FLOW ============ -->
+  <section class="panel show" id="flow">
+    <h2 class="title">Sơ đồ 7 nhóm ngữ pháp A1</h2>
+    <p class="lead">Bấm vào từng ô để mở quy tắc + ví dụ. Bắt đầu từ <b>Verben</b> (nhiều &amp; khó nhất), kết thúc ở <b>Satzbau</b> — nơi mọi thứ ráp lại thành câu.</p>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--v)"></i>Động từ</span>
+      <span><i class="dot" style="background:var(--a)"></i>Mạo từ/Danh từ</span>
+      <span><i class="dot" style="background:var(--k)"></i>Kasus</span>
+      <span><i class="dot" style="background:var(--pr)"></i>Pronomen</span>
+      <span><i class="dot" style="background:var(--s)"></i>Präpositionen</span>
+      <span><i class="dot" style="background:var(--x)"></i>Adjektiv/Zahl/Zeit</span>
+      <span><i class="dot" style="background:var(--p)"></i>Satzbau</span>
+    </div>
+    <div class="grid g7" id="flowGrid"></div>
+  </section>
+
+  <!-- ============ TOPICS ============ -->
+  <section class="panel" id="topics">
+    <h2 class="title">12 Kapitel — Netzwerk neu A1 (chi tiết theo sách)</h2>
+    <p class="lead">Đúng 12 bài của sách. Mỗi bài: <b>toàn bộ ngữ pháp</b> (giải thích + ví dụ Đức–Việt) và <b>từ vựng cốt lõi</b>. Danh từ ghi kèm mạo từ + số nhiều. Bấm vào từng bài để mở.</p>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--s)"></i>der (đực)</span>
+      <span><i class="dot" style="background:var(--pr)"></i>die (cái)</span>
+      <span><i class="dot" style="background:var(--x)"></i>das (trung)</span>
+      <span><i class="dot" style="background:var(--v)"></i>động từ</span>
+    </div>
+    <div id="topicList"></div>
+  </section>
+
+  <!-- ============ ERRORS ============ -->
+  <section class="panel" id="errors">
+    <h2 class="title">8 lỗi A1 hay gặp — ưu tiên drill</h2>
+    <p class="lead">Đây là những lỗi "kinh điển" khiến bài nói/viết mất tự nhiên. Đọc xong, tự đặt 1 câu đúng cho mỗi lỗi.</p>
+    <div id="errList"></div>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section class="panel" id="plan">
+    <h2 class="title">Chu kỳ ôn tập 7 ngày</h2>
+    <p class="lead">Mỗi ngày lấy 1 nhóm. Với mỗi điểm: che quy tắc → tự nói + viết 2 câu → đối chiếu. Mọi lỗi ghi vào "sổ lỗi" để ôn cuối tuần.</p>
+    <div class="recall">📌 <b>Active recall:</b> đừng chỉ đọc lướt. Mỗi điểm ngữ pháp, hãy bật ra 2 câu của <i>riêng bạn</i> trước khi mở đáp án. Đó là cách duy nhất biến "thấy quen" thành "tự dùng được".</div>
+    <div class="days" id="dayList"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz">
+    <h2 class="title">Tự kiểm tra — Flashcard</h2>
+    <p class="lead">Đọc mặt trước, tự trả lời trong đầu (hoặc nói to), rồi bấm để lật xem đáp án. Chọn nhóm để lọc câu hỏi.</p>
+    <div class="quiz">
+      <div class="cat-pick" id="catPick"></div>
+      <div class="card3d" id="flashcard" onclick="flip()">
+        <div class="q" id="fcCat">—</div>
+        <div class="front" id="fcFront">—</div>
+        <div class="back" id="fcBack">—</div>
+        <div class="tap">👆 bấm để lật</div>
+      </div>
+      <div class="qbar">
+        <button class="btn" onclick="prevCard()">← Trước</button>
+        <span class="count" id="fcCount">0 / 0</span>
+        <button class="btn primary" onclick="nextCard()">Tiếp →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMBINE (flow with arrows) ============ -->
+  <section class="panel" id="combine">
+    <h2 class="title">Sơ đồ kết hợp — các thành phần ráp thành câu</h2>
+    <p class="lead">Mũi tên chỉ <b>thứ tự</b> và <b>cách kết hợp</b>. Đây là "bộ khung" mà mọi câu A1 đi theo. Ô màu = loại từ (xem chú thích trong từng sơ đồ).</p>
+
+    <div class="flowcard">
+      <h3>1 · Câu kể cơ bản — Aussagesatz</h3>
+      <p class="cap">Động từ chia LUÔN ở vị trí 2. Tân ngữ Akkusativ đứng sau.</p>
+      <div class="formula">
+        <span class="chip c-sub">Subjekt</span><span class="arrow">→</span>
+        <span class="chip c-verb">Verb&nbsp;(Position&nbsp;2)</span><span class="arrow">→</span>
+        <span class="chip c-akk">Akkusativ-Objekt</span><span class="arrow">→</span>
+        <span class="chip c-end">Rest / Zeit / Ort</span>
+      </div>
+      <div class="svgwrap">
+        <svg viewBox="0 0 640 130" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#a6abdc"/></marker></defs>
+          <g font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+            <rect x="20" y="30" width="110" height="44" rx="9" fill="#74c0fc"/><text x="75" y="57" fill="#0f1226">Ich</text>
+            <rect x="170" y="30" width="110" height="44" rx="9" fill="#ff8a5b"/><text x="225" y="57" fill="#0f1226">habe</text>
+            <rect x="320" y="30" width="150" height="44" rx="9" fill="#9b8cff"/><text x="395" y="57" fill="#0f1226">einen Bruder</text>
+            <rect x="510" y="30" width="110" height="44" rx="9" fill="#ffd166"/><text x="565" y="57" fill="#0f1226">in Hanoi</text>
+            <line x1="132" y1="52" x2="166" y2="52" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah)"/>
+            <line x1="282" y1="52" x2="316" y2="52" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah)"/>
+            <line x1="472" y1="52" x2="506" y2="52" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah)"/>
+            <text x="75" y="98" fill="#a6abdc" font-size="11.5" font-weight="500">Subjekt</text>
+            <text x="225" y="98" fill="#a6abdc" font-size="11.5" font-weight="500">Verb · vị trí 2</text>
+            <text x="395" y="98" fill="#a6abdc" font-size="11.5" font-weight="500">Akkusativ</text>
+            <text x="565" y="98" fill="#a6abdc" font-size="11.5" font-weight="500">phần thêm</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="flowcard">
+      <h3>2 · Satzklammer — gọng kìm động từ</h3>
+      <p class="cap">Modalverb / Perfekt / động từ tách: phần chia ở vị trí 2, phần kia bị đẩy ra <b>cuối câu</b>. Mũi tên cong = "gọng kìm" ôm trọn phần giữa.</p>
+      <div class="svgwrap">
+        <svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#ff8a5b"/></marker></defs>
+          <g font-family="sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">
+            <rect x="20" y="55" width="80" height="42" rx="9" fill="#74c0fc"/><text x="60" y="81" fill="#0f1226">Ich</text>
+            <rect x="120" y="55" width="100" height="42" rx="9" fill="#ff8a5b"/><text x="170" y="81" fill="#0f1226">möchte</text>
+            <rect x="240" y="55" width="170" height="42" rx="9" fill="#9b8cff"/><text x="325" y="81" fill="#0f1226">einen Kaffee</text>
+            <rect x="430" y="55" width="120" height="42" rx="9" fill="#ff8a5b"/><text x="490" y="81" fill="#0f1226">trinken</text>
+            <path d="M170,53 C170,18 490,18 490,53" fill="none" stroke="#ff8a5b" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#ah2)"/>
+            <text x="330" y="20" fill="#ff8a5b" font-size="12" font-weight="700">Klammer: chia ⟶ Infinitiv ở cuối</text>
+            <text x="170" y="118" fill="#a6abdc" font-size="11.5" font-weight="500">Modalverb (vị trí 2)</text>
+            <text x="490" y="118" fill="#a6abdc" font-size="11.5" font-weight="500">Infinitiv (cuối)</text>
+            <text x="60" y="140" fill="#a6abdc" font-size="11" font-weight="500">Cùng mẫu: Ich habe … gelernt (Perfekt) · Ich kaufe … ein (tách)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="flowcard">
+      <h3>3 · Kết hợp Kasus + Artikel + Nomen</h3>
+      <p class="cap">Động từ "ra lệnh" cần cách nào → mạo từ đổi theo → rồi mới đến danh từ. Chỉ <b>giống đực</b> đổi ở Akkusativ.</p>
+      <div class="svgwrap">
+        <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="ah3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#a6abdc"/></marker></defs>
+          <g font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+            <rect x="20" y="20" width="170" height="44" rx="9" fill="#ff8a5b"/><text x="105" y="47" fill="#0f1226">Verb: haben</text>
+            <rect x="20" y="100" width="170" height="44" rx="9" fill="#9b8cff"/><text x="105" y="127" fill="#0f1226">→ cần Akkusativ</text>
+            <line x1="105" y1="66" x2="105" y2="96" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah3)"/>
+            <rect x="250" y="20" width="170" height="44" rx="9" fill="#9b8cff"/><text x="335" y="47" fill="#0f1226">der → den</text>
+            <rect x="250" y="100" width="170" height="44" rx="9" fill="#9b8cff"/><text x="335" y="127" fill="#0f1226">ein → einen</text>
+            <line x1="190" y1="42" x2="246" y2="42" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah3)"/>
+            <line x1="190" y1="122" x2="246" y2="122" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah3)"/>
+            <rect x="470" y="60" width="150" height="44" rx="9" fill="#74c0fc"/><text x="545" y="87" fill="#0f1226">einen Bruder</text>
+            <line x1="420" y1="42" x2="466" y2="74" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah3)"/>
+            <line x1="420" y1="122" x2="466" y2="90" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah3)"/>
+            <text x="545" y="125" fill="#a6abdc" font-size="11.5" font-weight="500">Artikel + Nomen</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="flowcard">
+      <h3>4 · Câu hỏi — hai hướng</h3>
+      <p class="cap">Đổi vị trí để thành câu hỏi.</p>
+      <div class="formula">
+        <span class="chip c-w">W-Wort</span><span class="arrow">+</span>
+        <span class="chip c-verb">Verb</span><span class="arrow">+</span>
+        <span class="chip c-sub">Subjekt</span> <span style="color:#a6abdc">→ Woher kommst du?</span><br>
+        <span class="chip c-verb">Verb</span><span class="arrow">+</span>
+        <span class="chip c-sub">Subjekt</span><span class="arrow">+</span>
+        <span class="chip c-akk">…?</span> <span style="color:#a6abdc">→ Kommst du aus Vietnam? (Ja/Nein)</span>
+      </div>
+    </div>
+
+    <div class="flowcard">
+      <h3>5 · Perfekt — thì quá khứ hội thoại</h3>
+      <p class="cap">Công thức: <b>haben/sein (chia, vị trí 2) + … + Partizip II (cuối câu)</b>. Mũi tên dưới quyết định dùng <b>haben</b> hay <b>sein</b>.</p>
+      <div class="svgwrap">
+        <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="ah4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#a6abdc"/></marker></defs>
+          <g font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+            <rect x="20" y="20" width="120" height="40" rx="9" fill="#ff8a5b"/><text x="80" y="45" fill="#0f1226">Hilfsverb</text>
+            <text x="80" y="76" fill="#a6abdc" font-size="11" font-weight="500">haben / sein</text>
+            <rect x="260" y="20" width="160" height="40" rx="9" fill="#9b8cff"/><text x="340" y="45" fill="#0f1226">Mitte (Objekt…)</text>
+            <rect x="490" y="20" width="130" height="40" rx="9" fill="#ffd166"/><text x="555" y="45" fill="#0f1226">Partizip II</text>
+            <line x1="140" y1="40" x2="256" y2="40" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah4)"/>
+            <line x1="420" y1="40" x2="486" y2="40" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah4)"/>
+            <rect x="20" y="110" width="280" height="40" rx="9" fill="rgba(255,138,91,.18)" stroke="#ff8a5b" stroke-width="1.5"/>
+            <text x="160" y="135" fill="#ff8a5b" font-size="12.5">DI CHUYỂN / ĐỔI TRẠNG THÁI → sein</text>
+            <text x="160" y="170" fill="#a6abdc" font-size="11" font-weight="500">gehen, fahren, kommen, fliegen, aufstehen, werden</text>
+            <rect x="340" y="110" width="280" height="40" rx="9" fill="rgba(79,209,197,.16)" stroke="#4fd1c5" stroke-width="1.5"/>
+            <text x="480" y="135" fill="#4fd1c5" font-size="12.5">CÒN LẠI (đa số) → haben</text>
+            <text x="480" y="170" fill="#a6abdc" font-size="11" font-weight="500">lernen, machen, essen, kaufen, spielen…</text>
+          </g>
+        </svg>
+      </div>
+      <div class="ex"><span class="de">Ich <b class="hl-v">habe</b> Deutsch <b class="hl-p">gelernt</b>. · Ich <b class="hl-v">bin</b> nach Berlin <b class="hl-p">gefahren</b>.</span><span class="vi">Tôi đã học tiếng Đức. · Tôi đã đi Berlin.</span></div>
+      <div class="hint"><b>Partizip II:</b> động từ thường: <i>ge + …+ t</i> (machen→ge<b>mach</b>t). Động từ mạnh: <i>ge + …+ en</i> (fahren→ge<b>fahr</b>en). Động từ tách: tiền tố + ge (einkaufen→ein<b>ge</b>kauft).</div>
+    </div>
+
+    <div class="flowcard">
+      <h3>6 · Phủ định — kein hay nicht?</h3>
+      <p class="cap">Sơ đồ quyết định: nhìn xem bạn đang phủ định <b>cái gì</b>.</p>
+      <div class="svgwrap">
+        <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="ah5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#a6abdc"/></marker></defs>
+          <g font-family="sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">
+            <rect x="200" y="14" width="240" height="44" rx="10" fill="#ffd166"/><text x="320" y="35" fill="#0f1226" font-size="13">Phủ định một DANH TỪ?</text>
+            <text x="320" y="51" fill="#0f1226" font-size="11" font-weight="500">(đi với ein hoặc không mạo từ)</text>
+            <line x1="250" y1="58" x2="150" y2="98" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah5)"/>
+            <line x1="390" y1="58" x2="490" y2="98" stroke="#a6abdc" stroke-width="2.5" marker-end="url(#ah5)"/>
+            <text x="185" y="82" fill="#69db7c" font-size="12">CÓ ↓</text>
+            <text x="455" y="82" fill="#ff6b6b" font-size="12">KHÔNG ↓</text>
+            <rect x="40" y="100" width="220" height="44" rx="10" fill="#9b8cff"/><text x="150" y="127" fill="#0f1226">dùng <tspan font-size="16">kein-</tspan></text>
+            <rect x="380" y="100" width="220" height="44" rx="10" fill="#4fd1c5"/><text x="490" y="127" fill="#0f1226">dùng <tspan font-size="16">nicht</tspan></text>
+            <text x="150" y="172" fill="#a6abdc" font-size="11.5" font-weight="500">Ich habe kein Auto.</text>
+            <text x="150" y="190" fill="#a6abdc" font-size="11.5" font-weight="500">Das ist keine Banane.</text>
+            <text x="490" y="172" fill="#a6abdc" font-size="11.5" font-weight="500">Ich wohne nicht hier.</text>
+            <text x="490" y="190" fill="#a6abdc" font-size="11.5" font-weight="500">Der Kaffee ist nicht gut.</text>
+          </g>
+        </svg>
+      </div>
+      <div class="hint"><b>kein</b> biến đổi như <b>ein</b> (kein/keine/keinen…). <b>nicht</b> phủ định động từ, tính từ, trạng từ, hoặc danh từ CÓ mạo từ xác định (Ich mag den Film nicht).</div>
+    </div>
+
+    <div class="flowcard">
+      <h3>7 · Possessivartikel — mạo từ sở hữu</h3>
+      <p class="cap">Mỗi ngôi có một mạo từ sở hữu; đuôi đổi theo giống &amp; cách (giống như ein/kein).</p>
+      <div class="formula">
+        ich→<b style="color:#ffd166">mein</b> · du→<b style="color:#ffd166">dein</b> · er/es→<b style="color:#ffd166">sein</b> · sie→<b style="color:#ffd166">ihr</b> · wir→<b style="color:#ffd166">unser</b> · ihr→<b style="color:#ffd166">euer</b> · sie/Sie→<b style="color:#ffd166">ihr/Ihr</b>
+      </div>
+      <table class="mini">
+        <tr><th>Giống/Cách</th><th>Nominativ</th><th>Akkusativ</th></tr>
+        <tr><td>đực (Vater)</td><td>mein Vater</td><td>mein<b style="color:#ff8a5b">en</b> Vater</td></tr>
+        <tr><td>cái (Mutter)</td><td>meine Mutter</td><td>meine Mutter</td></tr>
+        <tr><td>trung (Kind)</td><td>mein Kind</td><td>mein Kind</td></tr>
+        <tr><td>số nhiều (Eltern)</td><td>meine Eltern</td><td>meine Eltern</td></tr>
+      </table>
+      <div class="ex"><span class="de">Das ist <b class="hl-p">meine</b> Schwester. Ich besuche <b class="hl-p">meinen</b> Bruder.</span><span class="vi">Đây là chị tôi. Tôi đi thăm anh trai tôi.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PREPOSITIONS ============ -->
+  <section class="panel" id="prep">
+    <h2 class="title">Giới từ A1 — đầy đủ &amp; chi tiết</h2>
+    <p class="lead">Giới từ là phần "rối" nhất A1 vì nó quyết định <b>Kasus</b> (cách) của danh từ đi sau. Chia làm 3 nhóm: <b>thời gian</b>, <b>địa điểm</b>, và <b>Wechselpräpositionen</b> (vừa chỉ vị trí vừa chỉ hướng).</p>
+
+    <div class="keybox">
+      <span><b class="qwo">Wo?</b> = Ở đâu? → vị trí tĩnh → <b class="qwo">Dativ</b></span>
+      <span><b class="qwohin">Wohin?</b> = Đi đâu? → có chuyển động → <b class="qwohin">Akkusativ</b></span>
+    </div>
+
+    <!-- TIME -->
+    <div class="flowcard">
+      <span class="ptag pt-time">① Giới từ thời gian — Wann?</span>
+      <h3>Khi nào? — am / um / im / von…bis…</h3>
+      <p class="cap">Quy tắc nhớ nhanh: <b>am</b> cho ngày &amp; buổi · <b>um</b> cho giờ · <b>im</b> cho tháng &amp; mùa.</p>
+      <table class="full">
+        <tr><th>Giới từ</th><th>Dùng cho</th><th>Ví dụ</th><th>Nghĩa</th></tr>
+        <tr><td><b>am</b><br><small>(an+dem)</small></td><td>thứ trong tuần, buổi trong ngày, cuối tuần, ngày tháng</td><td class="de">am Montag · am Morgen · am Wochenende · am 5. Mai</td><td>vào thứ Hai / buổi sáng / cuối tuần / ngày 5/5</td></tr>
+        <tr><td><b>um</b></td><td>giờ chính xác</td><td class="de">um 8 Uhr · um halb neun</td><td>lúc 8 giờ / lúc 8 rưỡi</td></tr>
+        <tr><td><b>im</b><br><small>(in+dem)</small></td><td>tháng, mùa, năm</td><td class="de">im Januar · im Sommer · im Jahr 2026</td><td>vào tháng Một / mùa hè / năm 2026</td></tr>
+        <tr><td><b>von … bis</b></td><td>khoảng thời gian (từ … đến)</td><td class="de">von 9 bis 17 Uhr · von Montag bis Freitag</td><td>từ 9 đến 17 giờ / từ thứ Hai đến thứ Sáu</td></tr>
+        <tr><td><b>ab</b></td><td>bắt đầu từ (mốc)</td><td class="de">ab Montag · ab 18 Uhr</td><td>từ thứ Hai trở đi</td></tr>
+        <tr><td><b>vor / nach</b><br><small>+ Dativ</small></td><td>trước / sau (một sự việc)</td><td class="de">vor dem Essen · nach der Arbeit</td><td>trước bữa ăn / sau giờ làm</td></tr>
+        <tr><td><b>gegen</b></td><td>khoảng (giờ áng chừng)</td><td class="de">gegen 8 Uhr</td><td>khoảng 8 giờ</td></tr>
+      </table>
+      <div class="ex"><span class="de"><b class="hl-p">Am</b> Samstag <b class="hl-p">um</b> 10 Uhr spiele ich Fußball, und <b class="hl-p">im</b> Sommer fahre ich ans Meer.</span><span class="vi">Thứ Bảy lúc 10 giờ tôi chơi bóng, và vào mùa hè tôi đi biển.</span></div>
+      <div class="hint"><b>Ngoại lệ cần nhớ:</b> <i>in der Nacht</i> (vào ban đêm) dùng "in der", không phải "am".</div>
+    </div>
+
+    <!-- LOCATION movement -->
+    <div class="flowcard">
+      <span class="ptag pt-move">② Địa điểm — Wohin? (có chuyển động → Akkusativ)</span>
+      <h3>Đi đâu? — nach / zu / in / an / auf</h3>
+      <p class="cap">Khi <b>di chuyển TỚI</b> một nơi. Chọn giới từ tùy loại nơi đến.</p>
+      <table class="full">
+        <tr><th>Giới từ</th><th>Dùng khi</th><th>Ví dụ</th><th>Nghĩa</th></tr>
+        <tr><td><b>nach</b></td><td>thành phố, quốc gia (KHÔNG mạo từ), phương hướng</td><td class="de">nach Berlin · nach Deutschland · nach links</td><td>đến Berlin / đến Đức / sang trái</td></tr>
+        <tr><td><b>zu</b><br><small>+ Dativ</small></td><td>người, địa điểm cụ thể (cửa hàng, bác sĩ…)</td><td class="de">zum Arzt · zur Schule · zu Anna</td><td>đến bác sĩ / đến trường / đến chỗ Anna</td></tr>
+        <tr><td><b>in</b><br><small>+ Akkusativ</small></td><td>vào bên trong; quốc gia CÓ mạo từ</td><td class="de">ins Kino · in die Stadt · in die Schweiz</td><td>vào rạp phim / vào thành phố / sang Thụy Sĩ</td></tr>
+        <tr><td><b>an</b><br><small>+ Akkusativ</small></td><td>tới sát ranh giới (bờ, biển, cửa sổ)</td><td class="de">ans Meer · ans Fenster</td><td>ra biển / lại gần cửa sổ</td></tr>
+        <tr><td><b>auf</b><br><small>+ Akkusativ</small></td><td>lên bề mặt; cơ quan công (bưu điện, ngân hàng)</td><td class="de">auf die Bank · auf die Post</td><td>tới ngân hàng / bưu điện</td></tr>
+      </table>
+      <div class="ex"><span class="de">Ich fahre <b class="hl-v">nach</b> München und gehe dann <b class="hl-v">zum</b> Hotel.</span><span class="vi">Tôi đi München rồi đến khách sạn.</span></div>
+      <div class="hint"><b>Mẹo:</b> nhà của mình → <i>nach Hause</i> (đi về nhà). Ở nhà → <i>zu Hause</i>.</div>
+    </div>
+
+    <!-- LOCATION static -->
+    <div class="flowcard">
+      <span class="ptag pt-static">③ Địa điểm — Wo? (vị trí tĩnh → Dativ)</span>
+      <h3>Ở đâu? — in / an / auf / bei</h3>
+      <p class="cap">Khi nói <b>đang Ở đâu</b> (không di chuyển). Tất cả đi với <b>Dativ</b>.</p>
+      <table class="full">
+        <tr><th>Giới từ</th><th>Dùng cho</th><th>Ví dụ</th><th>Nghĩa</th></tr>
+        <tr><td><b>in</b></td><td>bên trong không gian, thành phố</td><td class="de">in der Stadt · im Kino · in Hanoi</td><td>trong thành phố / trong rạp / ở Hà Nội</td></tr>
+        <tr><td><b>an</b></td><td>sát cạnh, ven (biển, cửa sổ)</td><td class="de">am Meer · am Fenster</td><td>ở biển / bên cửa sổ</td></tr>
+        <tr><td><b>auf</b></td><td>trên bề mặt; cơ quan công</td><td class="de">auf dem Tisch · auf der Bank</td><td>trên bàn / ở ngân hàng</td></tr>
+        <tr><td><b>bei</b></td><td>ở chỗ ai, gần, ở nơi làm việc</td><td class="de">bei Anna · beim Arzt · bei der Arbeit</td><td>ở chỗ Anna / ở bác sĩ / đang làm việc</td></tr>
+      </table>
+      <div class="ex"><span class="de">Ich wohne <b class="hl-d">in</b> der Stadt und arbeite <b class="hl-d">bei</b> einer Firma.</span><span class="vi">Tôi sống trong thành phố và làm ở một công ty.</span></div>
+    </div>
+
+    <!-- WECHSEL spatial -->
+    <div class="flowcard">
+      <span class="ptag pt-wx">④ Wechselpräpositionen — chỉ vị trí đồ vật</span>
+      <h3>9 giới từ "hai mặt": Wo? → Dativ · Wohin? → Akkusativ</h3>
+      <p class="cap">Đây là nhóm quan trọng nhất để <b>tả vị trí đồ vật</b>. Mỗi ô dưới: chấm cam = đồ vật, hộp = điểm mốc. Dòng <span class="qwo">xanh</span> = Wo? (Dativ), dòng <span class="qwohin">cam</span> = Wohin? (Akkusativ).</p>
+      <div class="spatial" id="spatial"></div>
+      <table class="full">
+        <tr><th>Giới từ</th><th>Wo? (ở đâu) — Dativ</th><th>Wohin? (đi đâu) — Akkusativ</th></tr>
+        <tr><td><b>in</b> (trong)</td><td class="de">Das Buch ist <span class="qwo">in dem (im)</span> Schrank.</td><td class="de">Ich lege das Buch <span class="qwohin">in den</span> Schrank.</td></tr>
+        <tr><td><b>auf</b> (trên)</td><td class="de">Die Tasse steht <span class="qwo">auf dem</span> Tisch.</td><td class="de">Ich stelle die Tasse <span class="qwohin">auf den</span> Tisch.</td></tr>
+        <tr><td><b>unter</b> (dưới)</td><td class="de">Die Katze ist <span class="qwo">unter dem</span> Bett.</td><td class="de">Die Katze geht <span class="qwohin">unter das</span> Bett.</td></tr>
+        <tr><td><b>über</b> (phía trên, có khoảng cách)</td><td class="de">Die Lampe hängt <span class="qwo">über dem</span> Tisch.</td><td class="de">Ich hänge die Lampe <span class="qwohin">über den</span> Tisch.</td></tr>
+        <tr><td><b>vor</b> (trước)</td><td class="de">Das Auto steht <span class="qwo">vor dem</span> Haus.</td><td class="de">Ich fahre <span class="qwohin">vor das</span> Haus.</td></tr>
+        <tr><td><b>hinter</b> (sau)</td><td class="de">Der Garten ist <span class="qwo">hinter dem</span> Haus.</td><td class="de">Ich gehe <span class="qwohin">hinter das</span> Haus.</td></tr>
+        <tr><td><b>neben</b> (cạnh)</td><td class="de">Die Lampe steht <span class="qwo">neben dem</span> Sofa.</td><td class="de">Ich stelle die Lampe <span class="qwohin">neben das</span> Sofa.</td></tr>
+        <tr><td><b>zwischen</b> (giữa)</td><td class="de">Das Bild ist <span class="qwo">zwischen den</span> Fenstern.</td><td class="de">Ich hänge das Bild <span class="qwohin">zwischen die</span> Fenster.</td></tr>
+        <tr><td><b>an</b> (sát, dán vào)</td><td class="de">Das Bild hängt <span class="qwo">an der</span> Wand.</td><td class="de">Ich hänge das Bild <span class="qwohin">an die</span> Wand.</td></tr>
+      </table>
+      <div class="hint"><b>Mẹo phân biệt:</b> Động từ tĩnh (sein, stehen, liegen, hängen, sitzen) → <b class="qwo">Wo? Dativ</b>. Động từ chuyển động (legen, stellen, gehen, fahren, hängen có hướng) → <b class="qwohin">Wohin? Akkusativ</b>.</div>
+    </div>
+
+    <!-- CONTRACTIONS -->
+    <div class="flowcard">
+      <span class="ptag pt-con">⑤ Giới từ rút gọn — Verschmelzung</span>
+      <h3>Các dạng viết tắt bắt buộc nhớ</h3>
+      <p class="cap">Giới từ + mạo từ thường gộp lại. Dùng các dạng này trong nói &amp; viết hằng ngày.</p>
+      <table class="full">
+        <tr><th>Gộp</th><th>=</th><th>Ví dụ</th><th>Gộp</th><th>=</th><th>Ví dụ</th></tr>
+        <tr><td>an + dem</td><td><b>am</b></td><td class="de">am Tisch</td><td>zu + dem</td><td><b>zum</b></td><td class="de">zum Arzt</td></tr>
+        <tr><td>in + dem</td><td><b>im</b></td><td class="de">im Kino</td><td>zu + der</td><td><b>zur</b></td><td class="de">zur Schule</td></tr>
+        <tr><td>an + das</td><td><b>ans</b></td><td class="de">ans Meer</td><td>bei + dem</td><td><b>beim</b></td><td class="de">beim Arzt</td></tr>
+        <tr><td>in + das</td><td><b>ins</b></td><td class="de">ins Bett</td><td>von + dem</td><td><b>vom</b></td><td class="de">vom Bahnhof</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ BUILDER ============ -->
+  <section class="panel" id="builder">
+    <h2 class="title">Ghép câu — Satzbaukasten</h2>
+    <p class="lead">Mỗi mẫu là một "form" cơ bản. Chọn từ ở ô xổ xuống → câu Đức tự ráp lại đúng ngữ pháp. Hãy <b>đọc to câu kết quả</b> mỗi lần đổi từ.</p>
+    <div id="buildList"></div>
+    <div class="recall" style="margin-top:6px">💡 Mẹo dùng: chọn ngẫu nhiên vài từ, đọc to câu, rồi tự viết lại câu đó ra giấy mà không nhìn. Đó là active recall.</div>
+  </section>
+
+  <div id="overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modal">
+      <div class="mhead"><span class="dot" id="mDot"></span>
+        <h3 id="mTitle">—<span class="de2" id="mDe"></span></h3>
+        <button class="mclose" onclick="closeModal()" aria-label="Đóng">✕</button>
+      </div>
+      <div class="mbody" id="mBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    Nguồn: Netzwerk neu A1 (Kapitel 1–12) + khung Goethe A1 · Tự học · Mẹo: học từ vựng theo cụm/câu, danh từ luôn kèm mạo từ + số nhiều, ôn bằng Anki mỗi ngày.
+  </footer>
+</div>
+
+<script>
+/* ---------- DATA: 7 grammar groups ---------- */
+const groups = [
+  { c:'var(--v)', name:'Verben', de:'Động từ', pts:'Präsens · sein/haben · Modalverben · trennbare Verben · Perfekt · Imperativ',
+    detail:[
+      {rl:'Chia Präsens (hiện tại)', rows:[['ich','-e','ich wohne'],['du','-st','du wohnst'],['er/sie/es','-t','er wohnt'],['wir','-en','wir wohnen'],['ihr','-t','ihr wohnt'],['sie/Sie','-en','sie wohnen']]},
+      {rl:'sein & haben (bất quy tắc — thuộc lòng)', rows:[['ich','bin','habe'],['du','bist','hast'],['er/sie/es','ist','hat'],['wir','sind','haben'],['ihr','seid','habt'],['sie/Sie','sind','haben']]},
+      {rl:'Động từ đổi nguyên âm (du / er-sie-es)', ex:[['fahren → du <b class="hl-v">fährst</b>, er <b class="hl-v">fährt</b>','lái/đi'],['lesen → du <b class="hl-v">liest</b>','đọc'],['essen → er <b class="hl-v">isst</b>','ăn'],['sprechen → sie <b class="hl-v">spricht</b>','nói'],['schlafen → er <b class="hl-v">schläft</b>','ngủ']]},
+      {rl:'Modalverben (können, müssen, möchten, wollen, dürfen) — Satzklammer', ex:[['Ich <b class="hl-v">kann</b> Deutsch <b class="hl-v">sprechen</b>.','Tôi có thể nói tiếng Đức.'],['Ich <b class="hl-v">möchte</b> einen Kaffee <b class="hl-v">trinken</b>.','Tôi muốn uống một cà phê.']]},
+      {rl:'Trennbare Verben (động từ tách): aufstehen, einkaufen, anfangen', ex:[['Ich <b class="hl-v">stehe</b> um 7 Uhr <b class="hl-v">auf</b>.','Tôi dậy lúc 7 giờ.'],['Ich <b class="hl-v">kaufe</b> im Supermarkt <b class="hl-v">ein</b>.','Tôi mua sắm ở siêu thị.']]},
+      {rl:'Perfekt (haben/sein + Partizip II)', ex:[['Ich <b class="hl-v">habe</b> Deutsch <b class="hl-v">gelernt</b>.','Tôi đã học tiếng Đức.'],['Ich <b class="hl-v">bin</b> nach Berlin <b class="hl-v">gefahren</b>.','Tôi đã đi Berlin. (di chuyển → sein)']]},
+      {rl:'Imperativ (mệnh lệnh)', ex:[['<b class="hl-v">Gehen Sie</b> geradeaus!','Ông/bà đi thẳng!'],['<b class="hl-v">Nimm</b> die Tram!','Cậu đi tàu điện đi!']]}
+    ]},
+  { c:'var(--a)', name:'Artikel & Nomen', de:'Mạo từ & Danh từ', pts:'der/die/das · ein/eine · kein · số nhiều (Plural)',
+    detail:[
+      {rl:'Mạo từ xác định & không xác định (Nominativ)', rows:[['Giống','xác định','không xác định'],['đực (m)','der','ein'],['cái (f)','die','eine'],['trung (n)','das','ein'],['số nhiều','die','– (keine)']]},
+      {rl:'kein = phủ định danh từ (đi với ein hoặc không mạo từ)', ex:[['Ich habe <b class="hl-k">kein</b> Auto.','Tôi không có ô tô.'],['Das ist <b class="hl-k">keine</b> Banane.','Đó không phải quả chuối.']]},
+      {rl:'Số nhiều — học LUÔN kèm danh từ (đầu tư quan trọng nhất cho B1)', ex:[['der Tisch → die <b class="hl-a">Tische</b>','cái bàn'],['die Frau → die <b class="hl-a">Frauen</b>','phụ nữ'],['das Kind → die <b class="hl-a">Kinder</b>','đứa trẻ'],['der Apfel → die <b class="hl-a">Äpfel</b> (Umlaut)','quả táo'],['das Auto → die <b class="hl-a">Autos</b>','ô tô']]}
+    ]},
+  { c:'var(--k)', name:'Kasus', de:'Cách', pts:'Nominativ (chủ ngữ) · Akkusativ (tân ngữ trực tiếp) · Dativ (giới thiệu)',
+    detail:[
+      {rl:'Nominativ → Akkusativ: CHỈ giống đực đổi!', rows:[['Giống','Nominativ','Akkusativ'],['đực','der / ein / kein','den / einen / keinen'],['cái','die / eine','die / eine (giữ nguyên)'],['trung','das / ein','das / ein (giữ nguyên)'],['số nhiều','die','die (giữ nguyên)']]},
+      {rl:'Akkusativ — sau haben, es gibt, mögen, kaufen…', ex:[['Ich habe <b class="hl-k">einen</b> Bruder.','Tôi có một anh trai. (đực → einen)'],['Es gibt <b class="hl-k">einen</b> Tisch.','Có một cái bàn.'],['Ich kaufe <b class="hl-k">eine</b> Jacke.','Tôi mua một cái áo khoác.']]},
+      {rl:'Dativ — sau mit, bei, zu, von, gefallen, Wechselpräp. (Wo?)', rows:[['đực','dem / einem'],['cái','der / einer'],['trung','dem / einem'],['số nhiều','den + -n']]},
+      {rl:'Ví dụ Dativ', ex:[['Das Buch ist auf <b class="hl-d">dem</b> Tisch.','Quyển sách ở trên bàn.'],['Die Jacke gefällt <b class="hl-d">mir</b>.','Tôi thích cái áo khoác. (gefallen + Dativ)']]}
+    ]},
+  { c:'var(--pr)', name:'Pronomen', de:'Đại từ', pts:'Personalpronomen · Possessivartikel (mein, dein…) · đại từ Akkusativ/Dativ',
+    detail:[
+      {rl:'Đại từ nhân xưng', rows:[['Nom.','Akk.','Dativ'],['ich','mich','mir'],['du','dich','dir'],['er','ihn','ihm'],['sie','sie','ihr'],['es','es','ihm'],['wir','uns','uns'],['ihr','euch','euch'],['sie/Sie','sie/Sie','ihnen/Ihnen']]},
+      {rl:'Possessivartikel (sở hữu)', ex:[['<b class="hl-p">mein</b> Vater, <b class="hl-p">meine</b> Mutter','bố tôi, mẹ tôi'],['<b class="hl-p">dein</b> Bruder','anh trai cậu'],['<b class="hl-p">sein</b> Auto (của anh ấy) / <b class="hl-p">ihr</b> Auto (của cô ấy)','xe của anh/cô ấy']]},
+      {rl:'Possessiv cũng đổi theo Kasus (như ein)', ex:[['Ich besuche <b class="hl-p">meinen</b> Bruder.','Tôi thăm anh trai tôi. (Akk. đực → meinen)']]}
+    ]},
+  { c:'var(--s)', name:'Präpositionen', de:'Giới từ', pts:'Akkusativ/Dativ cố định · Wechselpräpositionen · giới từ thời gian & nơi chốn',
+    detail:[
+      {rl:'Giới từ thời gian', ex:[['<b class="hl-d">am</b> Montag, <b class="hl-d">am</b> Wochenende','vào thứ Hai, cuối tuần'],['<b class="hl-d">um</b> 8 Uhr','lúc 8 giờ'],['<b class="hl-d">im</b> Januar, <b class="hl-d">im</b> Sommer','vào tháng Một, mùa hè']]},
+      {rl:'Wechselpräpositionen: in/an/auf/unter/über/neben/zwischen/vor/hinter', rows:[['Câu hỏi','Cách','Ví dụ'],['Wo? (ở đâu)','Dativ','Das Buch ist auf dem Tisch.'],['Wohin? (đi đâu)','Akkusativ','Ich lege das Buch auf den Tisch.']]},
+      {rl:'Giới từ nơi chốn thường gặp', ex:[['Ich fahre <b class="hl-d">nach</b> Berlin.','Tôi đi Berlin. (thành phố/nước)'],['Ich gehe <b class="hl-d">zum</b> Bahnhof.','Tôi đến nhà ga. (zu+dem=zum)'],['Ich bin <b class="hl-d">bei</b> Anna.','Tôi ở chỗ Anna.']]}
+    ]},
+  { c:'var(--x)', name:'Adjektiv · Zahlen · Zeit', de:'Tính từ · Số · Thời gian', pts:'tính từ vị ngữ · gern/lieber · số đếm · giờ · ngày tháng',
+    detail:[
+      {rl:'Tính từ làm vị ngữ (không chia ở A1)', ex:[['Die Wohnung ist <b class="hl-x">groß</b>.','Căn hộ thì rộng.'],['Das Hemd ist <b class="hl-x">teuer</b>.','Cái áo sơ mi thì đắt.']]},
+      {rl:'gern / lieber / am liebsten (mức độ thích)', ex:[['Ich spiele <b class="hl-x">gern</b> Fußball.','Tôi thích chơi bóng đá.'],['Ich trinke <b class="hl-x">lieber</b> Tee.','Tôi thích uống trà hơn.']]},
+      {rl:'Giờ (Uhrzeit)', ex:[['Es ist <b class="hl-x">halb</b> acht. (7:30)','Bảy giờ rưỡi.'],['Es ist <b class="hl-x">Viertel nach</b> drei. (3:15)','Ba giờ mười lăm.'],['um wie viel Uhr? → <b class="hl-x">um</b> 8 Uhr','lúc mấy giờ? → lúc 8 giờ']]},
+      {rl:'Thứ trong tuần & tháng', ex:[['Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag','các thứ'],['Januar … Dezember','các tháng']]}
+    ]},
+  { c:'var(--p)', name:'Satzbau', de:'Trật tự câu', pts:'động từ ở vị trí 2 · Satzklammer · W-Fragen / Ja-Nein-Fragen',
+    detail:[
+      {rl:'QUY TẮC VÀNG: động từ chia luôn ở vị trí 2', ex:[['<b class="hl-p">Heute gehe ich</b> ins Kino.','Hôm nay tôi đi xem phim. (KHÔNG: Heute ich gehe)'],['<b class="hl-p">Ich wohne</b> in Hanoi.','Tôi sống ở Hà Nội.']]},
+      {rl:'Satzklammer (gọng kìm): V2 … phần còn lại ở CUỐI', ex:[['Ich <b class="hl-v">muss</b> heute viel <b class="hl-v">arbeiten</b>.','Hôm nay tôi phải làm nhiều. (modal … infinitiv)'],['Ich <b class="hl-v">habe</b> einen Film <b class="hl-v">gesehen</b>.','Tôi đã xem một phim. (Perfekt)'],['Ich <b class="hl-v">stehe</b> früh <b class="hl-v">auf</b>.','Tôi dậy sớm. (động từ tách)']]},
+      {rl:'Câu hỏi', rows:[['Loại','Cấu trúc','Ví dụ'],['W-Frage','Từ hỏi + V2','Woher kommst du?'],['Ja/Nein','V1 + chủ ngữ','Kommst du aus Vietnam?']]},
+      {rl:'Từ hỏi W cần nhớ', ex:[['Wer? Was? Wo? Woher? Wohin? Wann? Wie? Warum? Welch-? Wie viel?','ai/gì/ở đâu/từ đâu/đi đâu/khi nào/như thế nào/tại sao/cái nào/bao nhiêu']]}
+    ]}
+];
+
+/* ---------- DATA: 12 Kapitel (Netzwerk neu A1) ---------- */
+const topics = [
+  {kap:'K1', name:'Guten Tag!', de:'Chào hỏi & giới thiệu bản thân',
+   gram:[
+    {n:'W-Frage — câu hỏi có từ để hỏi', x:'Từ hỏi đứng đầu, động từ ở vị trí 2, rồi chủ ngữ.', ex:[['<b class="hl-p">Wie</b> heißt du?','Bạn tên gì?'],['<b class="hl-p">Woher</b> kommst du?','Bạn từ đâu đến?'],['<b class="hl-p">Wo</b> wohnst du?','Bạn sống ở đâu?']]},
+    {n:'Aussagesatz — câu trần thuật', x:'Động từ LUÔN ở vị trí thứ 2.', ex:[['Ich <b class="hl-v">komme</b> aus Vietnam.','Tôi đến từ Việt Nam.'],['Mein Name <b class="hl-v">ist</b> Minh.','Tên tôi là Minh.']]},
+    {n:'Verben + Personalpronomen — chia động từ Präsens', x:'Đuôi đổi theo chủ ngữ: ich -e, du -st, er/sie/es -t, wir/sie/Sie -en, ihr -t.', ex:[['wohnen → ich wohn<b class="hl-v">e</b>, du wohn<b class="hl-v">st</b>, er wohn<b class="hl-v">t</b>','sống'],['lernen → wir lern<b class="hl-v">en</b>, ihr lern<b class="hl-v">t</b>','học']]}
+   ],
+   vocab:[['heißen','vb'],['kommen','vb'],['wohnen','vb'],['lernen','vb'],['sprechen','vb'],['buchstabieren','vb'],['der Name, -n','der'],['das Land, Länder','das'],['die Sprache, -n','die'],['Hallo','vb'],['Tschüs','vb'],['Guten Tag','vb']]},
+
+  {kap:'K2', name:'Freunde, Kollegen und ich', de:'Bạn bè, đồng nghiệp & tôi',
+   gram:[
+    {n:'Unregelmäßige Verben — động từ bất quy tắc', x:'Một số động từ đổi nguyên âm ở ngôi du và er/sie/es.', ex:[['lesen → du <b class="hl-v">liest</b>, er <b class="hl-v">liest</b>','đọc'],['sprechen → er <b class="hl-v">spricht</b>','nói'],['fahren → du <b class="hl-v">fährst</b>','lái/đi']]},
+    {n:'Ja-/Nein-Frage — câu hỏi có/không', x:'Động từ đứng ở vị trí 1 (đầu câu).', ex:[['<b class="hl-v">Kommst</b> du aus Berlin?','Bạn đến từ Berlin à? → Ja./Nein.'],['<b class="hl-v">Spielst</b> du Fußball?','Bạn chơi bóng đá không?']]},
+    {n:'Bestimmter Artikel — mạo từ xác định der/die/das', x:'Mỗi danh từ có một giống cố định, phải học thuộc.', ex:[['<b class="hl-d">der</b> Stift, <b class="hl-pr">die</b> Straße, <b class="hl-x">das</b> Auto','cây bút / con đường / ô tô']]},
+    {n:'Nomen: Singular und Plural — số nhiều', x:'Số nhiều có nhiều dạng, học kèm danh từ.', ex:[['der Tag → die <b class="hl-a">Tage</b>','ngày'],['das Buch → die <b class="hl-a">Bücher</b>','sách'],['das Auto → die <b class="hl-a">Autos</b>','ô tô']]},
+    {n:'haben und sein', x:'Hai động từ quan trọng nhất, chia bất quy tắc.', ex:[['Ich <b class="hl-v">habe</b> Zeit. / Ich <b class="hl-v">bin</b> Student.','Tôi có thời gian / Tôi là sinh viên.']]}
+   ],
+   vocab:[['der Beruf, -e','der'],['der Kollege, -n','der'],['das Hobby, -s','das'],['schwimmen','vb'],['reisen','vb'],['tanzen','vb'],['singen','vb'],['der Arzt, Ärzte','der'],['die Ärztin, -nen','die'],['der Tag, -e','der'],['die Woche, -n','die'],['das Buch, Bücher','das']]},
+
+  {kap:'K3', name:'In Hamburg', de:'Trong thành phố (Hamburg)',
+   gram:[
+    {n:'Unbestimmter Artikel — mạo từ không xác định ein/eine/ein', x:'Dùng khi nhắc đến lần đầu, chưa xác định.', ex:[['Das ist <b class="hl-a">ein</b> Hafen. / <b class="hl-a">eine</b> Kirche. / <b class="hl-a">ein</b> Hotel.','Đây là một bến cảng / nhà thờ / khách sạn.']]},
+    {n:'Negationsartikel — phủ định danh từ kein/keine/kein', x:'Phủ định danh từ đi với ein hoặc không mạo từ.', ex:[['Das ist <b class="hl-k">kein</b> Bus, das ist eine U-Bahn.','Đó không phải xe buýt, đó là tàu điện ngầm.'],['Ich habe <b class="hl-k">keine</b> Fahrkarte.','Tôi không có vé.']]},
+    {n:'Imperativ mit Sie — mệnh lệnh lịch sự', x:'Động từ ở đầu + Sie. Dùng chỉ đường, yêu cầu lịch sự.', ex:[['<b class="hl-v">Gehen Sie</b> geradeaus!','Ông/bà đi thẳng!'],['<b class="hl-v">Nehmen Sie</b> die U-Bahn!','Hãy đi tàu điện ngầm!']]},
+    {n:'Adjektiv mit sein — tính từ làm vị ngữ', x:'sein + tính từ, tính từ KHÔNG đổi đuôi.', ex:[['Der Hafen <b class="hl-v">ist</b> <b class="hl-x">groß</b>.','Bến cảng thì lớn.'],['Die Stadt ist <b class="hl-x">schön</b>.','Thành phố đẹp.']]}
+   ],
+   vocab:[['der Hafen, Häfen','der'],['der Bahnhof, -höfe','der'],['die Kirche, -n','die'],['das Rathaus','das'],['der Fluss, Flüsse','der'],['die Brücke, -n','die'],['der Turm, Türme','der'],['die U-Bahn','die'],['das Fahrrad, -räder','das'],['links','vb'],['rechts','vb'],['geradeaus','vb']]},
+
+  {kap:'K4', name:'Guten Appetit!', de:'Ăn uống',
+   gram:[
+    {n:'Akkusativ — cách tân ngữ trực tiếp', x:'CHỈ giống đực đổi: der→den, ein→einen, kein→keinen. Cái/trung/số nhiều giữ nguyên.', ex:[['Ich kaufe <b class="hl-k">einen</b> Apfel.','Tôi mua một quả táo.'],['Ich möchte <b class="hl-k">keinen</b> Käse.','Tôi không muốn phô mai.']]},
+    {n:'Verben mit Akkusativ — động từ đi với Akkusativ', x:'essen, trinken, kaufen, brauchen, haben, mögen, möchten.', ex:[['Ich <b class="hl-v">brauche</b> eine Gurke.','Tôi cần một quả dưa chuột.'],['Wir <b class="hl-v">essen</b> einen Salat.','Chúng tôi ăn một đĩa salad.']]},
+    {n:'mögen und möchten — thích / muốn', x:'mögen = thích (sở thích chung); möchten = muốn (mong muốn lúc này).', ex:[['Ich <b class="hl-v">mag</b> Käse.','Tôi thích phô mai.'],['Ich <b class="hl-v">möchte</b> einen Kaffee, bitte.','Cho tôi một cà phê.']]},
+    {n:'Positionen im Satz — vị trí trong câu', x:'Có thể đưa thông tin (thời gian…) lên đầu, nhưng động từ VẪN ở vị trí 2.', ex:[['<b class="hl-p">Morgens</b> esse ich Brot.','Buổi sáng tôi ăn bánh mì.'],['<b class="hl-p">Am Abend</b> trinke ich Tee.','Buổi tối tôi uống trà.']]}
+   ],
+   vocab:[['das Brot, -e','das'],['das Brötchen, -','das'],['das Ei, -er','das'],['der Käse','der'],['die Wurst, Würste','die'],['der Apfel, Äpfel','der'],['die Banane, -n','die'],['die Kartoffel, -n','die'],['das Gemüse','das'],['das Obst','das'],['der Markt, Märkte','der'],['die Bäckerei, -en','die']]},
+
+  {kap:'K5', name:'Alltag und Familie', de:'Sinh hoạt thường ngày & gia đình',
+   gram:[
+    {n:'Zeitangaben — giới từ thời gian am / um / von…bis', x:'am = ngày & buổi · um = giờ · von…bis = từ…đến.', ex:[['<b class="hl-d">am</b> Montag, <b class="hl-d">um</b> 8 Uhr','vào thứ Hai, lúc 8 giờ'],['<b class="hl-d">von</b> 9 <b class="hl-d">bis</b> 17 Uhr','từ 9 đến 17 giờ']]},
+    {n:'Possessivartikel (Nom. + Akk.) — mạo từ sở hữu', x:'mein, dein, sein, ihr, unser, euer. Ở Akkusativ giống đực thêm -en.', ex:[['Das ist <b class="hl-p">mein</b> Vater / <b class="hl-p">meine</b> Mutter.','Đây là bố/mẹ tôi.'],['Ich besuche <b class="hl-p">meinen</b> Bruder.','Tôi thăm anh trai tôi.']]},
+    {n:'Modalverben müssen / können / wollen', x:'Diễn tả: phải / có thể / muốn. Chia bất quy tắc, không -t ở er.', ex:[['Ich <b class="hl-v">muss</b> arbeiten.','Tôi phải làm việc.'],['Ich <b class="hl-v">kann</b> schwimmen. / Ich <b class="hl-v">will</b> ins Kino.','Tôi biết bơi / Tôi muốn đi xem phim.']]},
+    {n:'Satzklammer — gọng kìm câu', x:'Modalverb ở vị trí 2, động từ nguyên thể (Infinitiv) bị đẩy ra CUỐI câu.', ex:[['Ich <b class="hl-v">muss</b> heute viel <b class="hl-v">arbeiten</b>.','Hôm nay tôi phải làm nhiều.']]},
+    {n:'Uhrzeit — cách đọc giờ', x:'halb = rưỡi (trừ đi), Viertel = 15 phút.', ex:[['<b class="hl-x">halb</b> sieben (6:30) · <b class="hl-x">Viertel vor</b> zwei (1:45)','sáu rưỡi / một giờ bốn lăm']]}
+   ],
+   vocab:[['aufstehen','vb'],['frühstücken','vb'],['duschen','vb'],['arbeiten','vb'],['der Vater, Väter','der'],['die Mutter, Mütter','die'],['der Sohn, Söhne','der'],['die Tochter, Töchter','die'],['die Familie, -n','die'],['die Uhr, -en','die'],['müssen','vb'],['können','vb']]},
+
+  {kap:'K6', name:'Zeit mit Freunden', de:'Thời gian với bạn bè',
+   gram:[
+    {n:'Datumsangaben mit am — ngày tháng', x:'am + thứ / ngày / cuối tuần.', ex:[['<b class="hl-d">am</b> 16. Juli, <b class="hl-d">am</b> Wochenende','vào ngày 16/7, vào cuối tuần']]},
+    {n:'Trennbare Verben — động từ tách', x:'Tiền tố tách ra và đẩy về CUỐI câu.', ex:[['Der Tag <b class="hl-v">fängt</b> um 10 Uhr <b class="hl-v">an</b>. (anfangen)','Ngày bắt đầu lúc 10 giờ.'],['Ich <b class="hl-v">kaufe</b> <b class="hl-v">ein</b>. / rufe an / lade ein','tôi mua sắm / gọi điện / mời']]},
+    {n:'Personalpronomen im Akkusativ — đại từ tân ngữ', x:'mich, dich, ihn, sie, es, uns, euch, sie/Sie.', ex:[['Ich liebe <b class="hl-p">dich</b>.','Anh yêu em.'],['Wir holen <b class="hl-p">euch</b> ab.','Chúng tôi đón các bạn.']]},
+    {n:'Präposition für + Akkusativ', x:'für luôn đi với Akkusativ.', ex:[['ein Geschenk <b class="hl-k">für</b> dich / <b class="hl-k">für</b> mich','một món quà cho bạn / cho tôi']]},
+    {n:'Präteritum von haben und sein — quá khứ war/hatte', x:'Quá khứ của sein → war, haben → hatte (dùng nhiều khi kể lại).', ex:[['Der Tag <b class="hl-v">war</b> toll.','Ngày hôm đó thật tuyệt.'],['Ich <b class="hl-v">hatte</b> viel Spaß.','Tôi đã rất vui.']]}
+   ],
+   vocab:[['feiern','vb'],['der Geburtstag, -e','der'],['einladen','vb'],['das Geschenk, -e','das'],['das Picknick','das'],['grillen','vb'],['wandern','vb'],['der Ausflug, -flüge','der'],['bezahlen','vb'],['mitbringen','vb'],['abholen','vb'],['anrufen','vb']]},
+
+  {kap:'K7', name:'Arbeitsalltag', de:'Một ngày làm việc',
+   gram:[
+    {n:'Sätze verbinden mit und / oder / aber — nối câu', x:'Liên từ nối hai câu, KHÔNG đổi trật tự từ.', ex:[['Die Kollegen sind nett <b class="hl-p">und</b> lustig.','Đồng nghiệp dễ thương và vui tính.'],['Heute gehe ich früher, <b class="hl-p">aber</b> morgen bleibe ich lang.','Hôm nay tôi về sớm, nhưng mai ở lại lâu.']]},
+    {n:'Artikel im Dativ — mạo từ ở cách Dativ', x:'der/das → dem · die → der · số nhiều → den (+n).', ex:[['mit <b class="hl-d">dem</b> Bus, mit <b class="hl-d">der</b> Freundin, mit <b class="hl-d">den</b> Kollegen','bằng xe buýt / với bạn / với đồng nghiệp']]},
+    {n:'Präpositionen mit + Dativ', x:'mit, bei, von, zu, nach, aus, seit — LUÔN đi với Dativ.', ex:[['Ich fahre <b class="hl-d">mit</b> dem Auto.','Tôi đi bằng ô tô.'],['Ich wohne <b class="hl-d">bei</b> meinen Eltern.','Tôi sống cùng bố mẹ.']]},
+    {n:'Ortsangaben mit Dativ — chỉ nơi chốn', x:'Trả lời Wo? (ở đâu) bằng Dativ.', ex:[['Ich arbeite <b class="hl-d">bei der</b> Firma Pohl.','Tôi làm ở công ty Pohl.'],['Ich bin <b class="hl-d">beim</b> Chef.','Tôi đang ở chỗ sếp.']]}
+   ],
+   vocab:[['der Termin, -e','der'],['das Meeting, -s','das'],['der Chef, -s','der'],['die Chefin, -nen','die'],['die Firma, Firmen','die'],['der Brief, -e','der'],['die E-Mail, -s','die'],['schreiben','vb'],['anrufen','vb'],['der Kollege, -n','der'],['mitnehmen','vb'],['der Gruß, Grüße','der']]},
+
+  {kap:'K8', name:'Fit und gesund', de:'Khỏe & sức khỏe',
+   gram:[
+    {n:'Imperativ mit du / ihr / Sie — mệnh lệnh 3 dạng', x:'du: bỏ -st (du kommst→Komm!) · ihr: như chia thường · Sie: động từ + Sie.', ex:[['<b class="hl-v">Steh</b> auf! (du)','Dậy đi!'],['<b class="hl-v">Kommt</b>! (ihr) · <b class="hl-v">Gehen Sie</b>! (Sie)','Các cậu đến đi! / Mời ông đi!']]},
+    {n:'Imperativsätze — câu mệnh lệnh đời thường', x:'Thường thêm bitte cho lịch sự; động từ tách thì tiền tố ra cuối.', ex:[['<b class="hl-v">Koch</b> bitte das Mittagessen!','Nấu bữa trưa giúp nhé!'],['<b class="hl-v">Ruf</b> deine Mutter <b class="hl-v">an</b>!','Gọi cho mẹ cậu đi!']]},
+    {n:'Modalverben sollen / müssen / (nicht) dürfen', x:'sollen = nên (lời khuyên/dặn) · müssen = phải · nicht dürfen = không được phép (cấm).', ex:[['Ich <b class="hl-v">soll</b> viel schlafen.','Tôi nên ngủ nhiều. (bác sĩ dặn)'],['Du <b class="hl-v">darfst nicht</b> rausgehen, du <b class="hl-v">musst</b> Tee trinken.','Cậu không được ra ngoài, phải uống trà.']]}
+   ],
+   vocab:[['gesund','vb'],['krank','vb'],['der Arzt, Ärzte','der'],['die Tablette, -n','die'],['das Medikament, -e','das'],['der Husten','der'],['das Fieber','das'],['der Bauch','der'],['schlafen','vb'],['wehtun','vb'],['sollen','vb'],['dürfen','vb']]},
+
+  {kap:'K9', name:'Meine Wohnung', de:'Nhà / căn hộ của tôi',
+   gram:[
+    {n:'sein + Adjektiv — tả căn nhà', x:'Mô tả phòng/đồ bằng sein + tính từ.', ex:[['Das Bad <b class="hl-v">ist</b> <b class="hl-x">praktisch</b>.','Phòng tắm tiện lợi.'],['Das Wohnzimmer ist <b class="hl-x">groß und hell</b>.','Phòng khách rộng và sáng.']]},
+    {n:'Präposition in + Akkusativ — Wohin? (đặt đồ VÀO)', x:'Khi có CHUYỂN ĐỘNG vào đâu đó → Akkusativ.', ex:[['Ich stelle den Tisch <b class="hl-k">in die</b> Küche.','Tôi đặt bàn vào bếp.'],['Carla bringt den Fernseher <b class="hl-k">ins</b> Schlafzimmer.','Carla mang tivi vào phòng ngủ.']]},
+    {n:'Wechselpräpositionen + Dativ — Wo? (vị trí đồ vật)', x:'in/an/auf/unter/über/vor/hinter/neben/zwischen. Trả lời Wo? → Dativ. (Xem tab "Giới từ chi tiết".)', ex:[['Der Schrank steht <b class="hl-d">neben dem</b> Schreibtisch.','Tủ đứng cạnh bàn làm việc.'],['Das Bild hängt <b class="hl-d">an der</b> Wand.','Bức tranh treo trên tường.']]}
+   ],
+   vocab:[['die Wohnung, -en','die'],['das Zimmer, -','das'],['die Küche, -n','die'],['das Bad, Bäder','das'],['das Schlafzimmer','das'],['das Wohnzimmer','das'],['der Balkon, -e','der'],['der Schrank, Schränke','der'],['das Sofa, -s','das'],['das Bett, -en','das'],['die Lampe, -n','die'],['der Teppich, -e','der']]},
+
+  {kap:'K10', name:'Studium und Beruf', de:'Học tập & nghề nghiệp',
+   gram:[
+    {n:'Perfekt: Satzklammer — thì quá khứ hội thoại', x:'haben/sein (chia, vị trí 2) … Partizip II (cuối câu). Đây là thì quá khứ chính khi nói.', ex:[['Ich <b class="hl-v">habe</b> Statistik <b class="hl-p">gelernt</b>.','Tôi đã học thống kê.'],['Ich <b class="hl-v">bin</b> nach Berlin <b class="hl-p">gefahren</b>.','Tôi đã đi Berlin.']]},
+    {n:'Partizip II — quá khứ phân từ', x:'Động từ thường: ge…t (machen→gemacht). Mạnh: ge…en (sehen→gesehen). Động từ -ieren: KHÔNG có ge (studieren→studiert).', ex:[['gelernt · gegessen · telefoniert','đã học / đã ăn / đã gọi điện']]},
+    {n:'Perfekt mit haben oder sein', x:'Di chuyển/đổi trạng thái (gehen, fahren, kommen) → sein. Còn lại → haben.', ex:[['Er <b class="hl-v">ist</b> zum Tennisplatz <b class="hl-p">gefahren</b>. Er <b class="hl-v">hat</b> Tennis <b class="hl-p">gespielt</b>.','Anh ấy đã đến sân tennis. Anh ấy đã chơi tennis.']]}
+   ],
+   vocab:[['studieren','vb'],['die Arbeit','die'],['der Job, -s','der'],['die Stelle, -n','die'],['die Bewerbung, -en','die'],['verdienen','vb'],['der Erzieher, -','der'],['der Reiseführer, -','der'],['gefahren','vb'],['gegessen','vb'],['gelesen','vb'],['gearbeitet','vb']]},
+
+  {kap:'K11', name:'Die Jacke gefällt mir!', de:'Quần áo & mua sắm',
+   gram:[
+    {n:'Welcher? Welches? Welche? — "cái nào?"', x:'Hỏi để chọn trong nhiều cái. Đuôi đổi theo giống.', ex:[['<b class="hl-p">Welcher</b> Pullover? <b class="hl-p">Welche</b> Jacke? <b class="hl-p">Welches</b> T-Shirt?','Áo len nào? Áo khoác nào? Áo phông nào?']]},
+    {n:'Dieser, dieses, diese — "cái này"', x:'Chỉ định cái cụ thể, đuôi như mạo từ xác định.', ex:[['<b class="hl-p">Diese</b> Jeans gefällt mir.','Tôi thích cái quần jean này.']]},
+    {n:'Partizip II: trennbar / nicht trennbar', x:'Động từ tách: …ge… (einkaufen→eingekauft). Động từ không tách: KHÔNG ge (bezahlen→bezahlt, bekommen→bekommen).', ex:[['Ich habe <b class="hl-p">eingekauft</b>. / Ich habe <b class="hl-p">bezahlt</b>.','Tôi đã mua sắm / đã thanh toán.']]},
+    {n:'Personalpronomen im Dativ — đại từ Dativ', x:'mir, dir, ihm, ihr, uns, euch, ihnen/Ihnen.', ex:[['Das gefällt <b class="hl-p">mir</b>.','Tôi thích cái đó.'],['Wie geht es <b class="hl-p">dir</b>?','Bạn khỏe không?']]},
+    {n:'Verben mit Dativ — động từ đi với Dativ', x:'gefallen, stehen, passen, helfen, danken — tân ngữ ở Dativ.', ex:[['Die Jacke <b class="hl-v">gefällt</b> mir.','Tôi thích cái áo khoác.'],['Das T-Shirt <b class="hl-v">steht</b> dir gut.','Áo phông hợp với bạn đấy.']]}
+   ],
+   vocab:[['die Jacke, -n','die'],['die Hose, -n','die'],['das Hemd, -en','das'],['der Pullover, -','der'],['das T-Shirt, -s','das'],['der Rock, Röcke','der'],['das Kleid, -er','das'],['die Schuhe (Pl.)','die'],['kosten','vb'],['gefallen','vb'],['passen','vb'],['anprobieren','vb']]},
+
+  {kap:'K12', name:'Ab in den Urlaub!', de:'Đi nghỉ / du lịch',
+   gram:[
+    {n:'Pronomen man — đại từ "người ta / ta"', x:'Chỉ chung chung, không cụ thể ai; chia như er/sie/es.', ex:[['<b class="hl-p">Man</b> kann hier viel machen.','Ở đây có thể làm nhiều thứ.'],['Hier kann <b class="hl-p">man</b> gut essen.','Ở đây ăn ngon.']]},
+    {n:'Sätze verbinden: denn — "vì"', x:'denn nêu lý do, KHÔNG đổi trật tự từ (động từ vẫn vị trí 2).', ex:[['Ich bleibe zu Hause, <b class="hl-p">denn</b> es regnet.','Tôi ở nhà, vì trời mưa.']]},
+    {n:'Fragewörter Wer? Wen? Wem? Was?', x:'Wer = ai (chủ ngữ) · Wen = ai (Akkusativ) · Wem = ai (Dativ) · Was = cái gì.', ex:[['<b class="hl-p">Wer</b> kommt? <b class="hl-p">Wen</b> besuchst du? <b class="hl-p">Wem</b> hilfst du?','Ai đến? Bạn thăm ai? Bạn giúp ai?']]},
+    {n:'Zeitangaben: Präpositionen mit Dativ + trình tự', x:'im (tháng), am (ngày), vor/nach + Dativ; trật tự: zuerst – dann – danach – später – zum Schluss.', ex:[['<b class="hl-x">Zuerst</b> frühstücken wir, <b class="hl-x">dann</b> machen wir eine Stadttour.','Trước tiên ăn sáng, sau đó đi tham quan.']]}
+   ],
+   vocab:[['der Urlaub','der'],['die Reise, -n','die'],['das Zelt, -e','das'],['der Koffer, -','der'],['der Reiseführer, -','der'],['das Wetter','das'],['die Sonne','die'],['der Regen','der'],['der Strand, Strände','der'],['die Berge (Pl.)','die'],['fahren','vb'],['fliegen','vb']]}
+];
+
+/* ---------- DATA: 8 errors ---------- */
+const errors = [
+  {h:'Động từ luôn ở vị trí 2', w:'Heute ich gehe…', r:'Heute gehe ich…'},
+  {h:'Satzklammer (modal / Perfekt / động từ tách)', w:'Ich kann sprechen Deutsch.', r:'Ich kann Deutsch sprechen. · Ich habe Deutsch gelernt. · Ich kaufe ein.'},
+  {h:'Akkusativ chỉ đổi giống đực', w:'Ich habe ein Bruder.', r:'Ich habe einen Bruder. (der→den, ein→einen, kein→keinen)'},
+  {h:'kein vs nicht', w:'Ich habe nicht Auto.', r:'Ich habe kein Auto. · Ich wohne nicht hier. (phủ định danh từ → kein)'},
+  {h:'sein hay haben trong Perfekt', w:'Ich habe nach Berlin gefahren.', r:'Ich bin nach Berlin gefahren. (di chuyển/đổi trạng thái → sein)'},
+  {h:'Động từ đổi nguyên âm (du / er-sie-es)', w:'er fahrt, du lest, er esst', r:'er fährt, du liest, er isst, sie spricht, er schläft'},
+  {h:'Giống + số nhiều của danh từ', w:'học từ lẻ "Tisch"', r:'học cả cụm: der Tisch, die Tische (luôn kèm mạo từ + số nhiều)'},
+  {h:'Wechselpräpositionen — Wo? → Dativ', w:'Das Buch ist auf den Tisch.', r:'Das Buch ist auf dem Tisch. (Wo? → Dativ: im, am, auf dem)'}
+];
+
+/* ---------- DATA: 7-day plan ---------- */
+const days = [
+  ['1','<b>Verben</b> — khó nhất, nhiều nhất, ưu tiên trước'],
+  ['2','<b>Artikel & Nomen</b> + Plural (số nhiều)'],
+  ['3','<b>Kasus</b> (Nominativ/Akkusativ) + <b>Pronomen</b>'],
+  ['4','<b>Präpositionen</b> + <b>Adjektiv/Zahlen/Zeit</b>'],
+  ['5','<b>Satzbau</b> — trật tự từ, Satzklammer, câu hỏi'],
+  ['6','Trộn: làm Kapiteltests Netzwerk (1–12) + phần ngữ pháp Goethe A1 Modellsatz'],
+  ['7','Chữa "sổ lỗi" + viết 1 đoạn 5–8 câu dùng càng nhiều cấu trúc càng tốt']
+];
+
+/* ---------- DATA: flashcards ---------- */
+const cards = [
+  {cat:'Verben', q:'Chia "fahren" cho: du, er', a:'du <b class="hl-v">fährst</b>, er <b class="hl-v">fährt</b> (đổi nguyên âm a→ä)'},
+  {cat:'Verben', q:'sein — chia 6 ngôi', a:'ich <b class="hl-v">bin</b>, du <b class="hl-v">bist</b>, er <b class="hl-v">ist</b>, wir <b class="hl-v">sind</b>, ihr <b class="hl-v">seid</b>, sie/Sie <b class="hl-v">sind</b>'},
+  {cat:'Verben', q:'"Tôi muốn uống một cà phê" (möchten)', a:'Ich <b class="hl-v">möchte</b> einen Kaffee <b class="hl-v">trinken</b>.'},
+  {cat:'Verben', q:'Perfekt của "gehen" và "lernen"', a:'ich <b class="hl-v">bin gegangen</b> (di chuyển→sein) · ich <b class="hl-v">habe gelernt</b> (→haben)'},
+  {cat:'Verben', q:'"Tôi dậy lúc 7 giờ" (aufstehen — tách)', a:'Ich <b class="hl-v">stehe</b> um 7 Uhr <b class="hl-v">auf</b>.'},
+  {cat:'Artikel', q:'Mạo từ không xác định 3 giống (Nominativ)', a:'đực <b class="hl-a">ein</b>, cái <b class="hl-a">eine</b>, trung <b class="hl-a">ein</b>'},
+  {cat:'Artikel', q:'Số nhiều: der Apfel, das Kind, die Frau', a:'die <b class="hl-a">Äpfel</b>, die <b class="hl-a">Kinder</b>, die <b class="hl-a">Frauen</b>'},
+  {cat:'Artikel', q:'"Đó không phải một quả chuối"', a:'Das ist <b class="hl-k">keine</b> Banane.'},
+  {cat:'Kasus', q:'Nominativ→Akkusativ: giống nào đổi?', a:'CHỈ giống đực: der→<b class="hl-k">den</b>, ein→<b class="hl-k">einen</b>, kein→<b class="hl-k">keinen</b>'},
+  {cat:'Kasus', q:'"Tôi có một anh trai"', a:'Ich habe <b class="hl-k">einen</b> Bruder.'},
+  {cat:'Kasus', q:'"Quyển sách ở trên bàn" (Wo?)', a:'Das Buch ist auf <b class="hl-d">dem</b> Tisch. (Wo? → Dativ)'},
+  {cat:'Pronomen', q:'Akkusativ của: ich, du, er', a:'<b class="hl-p">mich</b>, <b class="hl-p">dich</b>, <b class="hl-p">ihn</b>'},
+  {cat:'Pronomen', q:'Dativ của: ich, du', a:'<b class="hl-p">mir</b>, <b class="hl-p">dir</b>'},
+  {cat:'Pronomen', q:'"xe của anh ấy" vs "xe của cô ấy"', a:'<b class="hl-p">sein</b> Auto vs <b class="hl-p">ihr</b> Auto'},
+  {cat:'Präpos.', q:'in + Berlin? (đi tới thành phố)', a:'Ich fahre <b class="hl-d">nach</b> Berlin.'},
+  {cat:'Präpos.', q:'Giới từ thời gian: thứ Hai / 8 giờ / tháng Một', a:'<b class="hl-d">am</b> Montag · <b class="hl-d">um</b> 8 Uhr · <b class="hl-d">im</b> Januar'},
+  {cat:'Präpos.', q:'Wo? vs Wohin? với "auf den/dem Tisch"', a:'Wo? → <b class="hl-d">auf dem</b> Tisch (Dativ) · Wohin? → <b class="hl-k">auf den</b> Tisch (Akk.)'},
+  {cat:'Satzbau', q:'Sửa: "Heute ich gehe ins Kino."', a:'Heute <b class="hl-p">gehe ich</b> ins Kino. (V2!)'},
+  {cat:'Satzbau', q:'Câu hỏi W vs Ja/Nein — cấu trúc', a:'W: <b class="hl-p">Woher kommst du?</b> · Ja/Nein: <b class="hl-p">Kommst du</b> aus Vietnam?'},
+  {cat:'Adj/Zeit', q:'"Tôi thích uống trà hơn"', a:'Ich trinke <b class="hl-x">lieber</b> Tee.'},
+  {cat:'Adj/Zeit', q:'Đọc giờ: 7:30 và 3:15', a:'<b class="hl-x">halb acht</b> (7:30) · <b class="hl-x">Viertel nach drei</b> (3:15)'}
+];
+
+/* ---------- RENDER ---------- */
+const flowGrid=document.getElementById('flowGrid');
+groups.forEach((g,i)=>{
+  const el=document.createElement('div');
+  el.className='node';el.style.setProperty('--accent',g.c);
+  let d='';
+  g.detail.forEach(r=>{
+    d+=`<div class="rule"><div class="rl">${r.rl}</div>`;
+    if(r.rows){d+='<table class="mini">';r.rows.forEach((row,ri)=>{d+='<tr>';row.forEach(c=>{d+= ri===0?`<th>${c}</th>`:`<td>${c}</td>`});d+='</tr>'});d+='</table>';}
+    if(r.ex){r.ex.forEach(e=>{d+=`<div class="ex"><div class="de">${e[0]}</div><div class="vi">${e[1]}</div></div>`})}
+    d+='</div>';
+  });
+  el.innerHTML=`<span class="num">${i+1}/7</span>
+    <h3><span class="dot"></span>${g.name}</h3>
+    <div class="de">${g.de}</div>
+    <div class="pts">${g.pts}</div>
+    <div class="hint-open">👆 bấm để xem chi tiết</div>`;
+  el.addEventListener('click',()=>openModal(g.name,g.de,g.c,d));
+  flowGrid.appendChild(el);
+});
+
+/* ---------- MODAL ---------- */
+function openModal(title,de,color,html){
+  document.getElementById('mTitle').childNodes[0].nodeValue=title+' ';
+  document.getElementById('mDe').textContent='— '+de;
+  document.getElementById('mDot').style.background=color;
+  document.getElementById('modal').style.setProperty('--accent',color);
+  document.getElementById('mBody').innerHTML=html;
+  const ov=document.getElementById('overlay');ov.scrollTop=0;ov.classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('overlay').classList.remove('show');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+const topicList=document.getElementById('topicList');
+const kapPalette=['#ff8a5b','#4fd1c5','#9b8cff','#ffd166','#74c0fc','#f783ac','#69db7c','#ff8a5b','#4fd1c5','#9b8cff','#74c0fc','#f783ac'];
+topics.forEach((t,i)=>{
+  const color=kapPalette[i%kapPalette.length];
+  const el=document.createElement('div');el.className='topic';el.style.borderLeft='4px solid '+color;
+  let gram='';
+  t.gram.forEach(g=>{
+    gram+=`<div class="rule"><div class="rl">${g.n}</div>`;
+    if(g.x)gram+=`<div style="font-size:13px;color:var(--muted);margin:2px 0 5px">${g.x}</div>`;
+    if(g.ex)g.ex.forEach(e=>{gram+=`<div class="ex"><div class="de">${e[0]}</div><div class="vi">${e[1]}</div></div>`});
+    gram+='</div>';
+  });
+  const words=t.vocab.map(v=>`<span class="word ${v[1]}">${v[0]}</span>`).join('');
+  const modalHTML=`<div class="lbl">Ngữ pháp trong bài (Grammatik)</div>${gram}
+    <div class="lbl">Từ vựng cốt lõi (Wortschatz)</div><div class="vocab">${words}</div>`;
+  el.innerHTML=`<div class="head"><span class="kap" style="background:${color}">${t.kap}</span>
+    <h3>${t.name} <span class="de">— ${t.de}</span></h3>
+    <span class="chev" style="transform:none">›</span></div>`;
+  el.querySelector('.head').addEventListener('click',()=>openModal(t.kap+' · '+t.name,t.de,color,modalHTML));
+  topicList.appendChild(el);
+});
+
+const errList=document.getElementById('errList');
+errors.forEach((e,i)=>{
+  const el=document.createElement('div');el.className='err';
+  el.innerHTML=`<div class="n">${i+1}</div><div><h4>${e.h}</h4>
+    <div class="cmp"><span class="wrong">${e.w}</span> &nbsp;→&nbsp; <span class="right">${e.r}</span></div></div>`;
+  errList.appendChild(el);
+});
+
+const dayList=document.getElementById('dayList');
+days.forEach(d=>{
+  const el=document.createElement('div');el.className='day';
+  el.innerHTML=`<div class="d">${d[0]}</div><div class="t">${d[1]}</div>`;
+  dayList.appendChild(el);
+});
+
+/* ---------- TABS ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(x=>x.classList.remove('show'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- QUIZ ---------- */
+let filter='Tất cả', idx=0, deck=cards.slice();
+const cats=['Tất cả',...new Set(cards.map(c=>c.cat))];
+const catPick=document.getElementById('catPick');
+cats.forEach(c=>{
+  const b=document.createElement('button');b.textContent=c;if(c==='Tất cả')b.classList.add('on');
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-pick button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');filter=c;
+    deck=c==='Tất cả'?cards.slice():cards.filter(x=>x.cat===c);
+    idx=0;renderCard();
+  });
+  catPick.appendChild(b);
+});
+function renderCard(){
+  const fc=document.getElementById('flashcard');fc.classList.remove('flipped');
+  if(!deck.length){document.getElementById('fcFront').textContent='—';return;}
+  const c=deck[idx];
+  document.getElementById('fcCat').textContent=c.cat;
+  document.getElementById('fcFront').innerHTML=c.q;
+  document.getElementById('fcBack').innerHTML=c.a;
+  document.getElementById('fcCount').textContent=`${idx+1} / ${deck.length}`;
+}
+function flip(){document.getElementById('flashcard').classList.toggle('flipped')}
+function nextCard(){if(!deck.length)return;idx=(idx+1)%deck.length;renderCard()}
+function prevCard(){if(!deck.length)return;idx=(idx-1+deck.length)%deck.length;renderCard()}
+renderCard();
+
+/* ---------- SPATIAL PREPOSITIONS ---------- */
+const BOX='<rect x="45" y="26" width="60" height="34" rx="4" fill="rgba(116,192,252,.14)" stroke="#5560b5" stroke-width="2"/>';
+const ball=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="8" fill="#ff8a5b"/>`;
+const spatialData=[
+  {n:'in',vi:'trong',wo:'im Schrank',hin:'in den Schrank',svg:BOX+ball(75,43)},
+  {n:'auf',vi:'trên',wo:'auf dem Tisch',hin:'auf den Tisch',svg:BOX+ball(75,19)},
+  {n:'unter',vi:'dưới',wo:'unter dem Bett',hin:'unter das Bett',svg:BOX+ball(75,71)},
+  {n:'über',vi:'phía trên',wo:'über dem Tisch',hin:'über den Tisch',svg:BOX+ball(75,10)},
+  {n:'vor',vi:'trước',wo:'vor dem Haus',hin:'vor das Haus',svg:BOX+ball(54,56)},
+  {n:'hinter',vi:'sau',wo:'hinter dem Haus',hin:'hinter das Haus',svg:ball(95,18)+BOX},
+  {n:'neben',vi:'cạnh',wo:'neben dem Sofa',hin:'neben das Sofa',svg:BOX+ball(123,43)},
+  {n:'zwischen',vi:'ở giữa',wo:'zwischen den Autos',hin:'zwischen die Autos',
+    svg:'<rect x="18" y="26" width="34" height="34" rx="4" fill="rgba(116,192,252,.14)" stroke="#5560b5" stroke-width="2"/><rect x="98" y="26" width="34" height="34" rx="4" fill="rgba(116,192,252,.14)" stroke="#5560b5" stroke-width="2"/>'+ball(75,43)},
+  {n:'an',vi:'sát/dán vào',wo:'an der Wand',hin:'an die Wand',
+    svg:'<rect x="60" y="14" width="10" height="58" rx="2" fill="rgba(116,192,252,.2)" stroke="#5560b5" stroke-width="2"/>'+ball(78,43)}
+];
+const spatial=document.getElementById('spatial');
+spatialData.forEach(s=>{
+  const el=document.createElement('div');el.className='scene';
+  el.innerHTML=`<svg viewBox="0 0 150 84" xmlns="http://www.w3.org/2000/svg">${s.svg}</svg>
+    <div class="pn">${s.n}</div><div class="pvi">${s.vi}</div>
+    <div class="pex"><span class="d">Wo? ${s.wo}</span><br><span class="h">Wohin? ${s.hin}</span></div>`;
+  spatial.appendChild(el);
+});
+
+/* ---------- SENTENCE BUILDER ---------- */
+const templates=[
+ {tag:'K1', title:'Tự giới thiệu', pattern:'Ich heiße ___ und komme aus ___.', end:'',
+  note:'Động từ chia ở vị trí 2. "kommen aus" = đến từ.',
+  vi:'Tôi tên là {name} và đến từ {land}.',
+  parts:[{fix:'Ich heiße'},{key:'name',opts:[['Minh','Minh'],['Lan','Lan'],['Nam','Nam'],['Anna','Anna']]},
+    {fix:'und komme aus'},{key:'land',opts:[['Vietnam','Việt Nam'],['Deutschland','Đức'],['Japan','Nhật'],['Korea','Hàn Quốc']]},{fix:'.'}]},
+
+ {tag:'K2', title:'Có gì đó — haben + Akkusativ', pattern:'Ich habe ___.', end:'',
+  note:'Akkusativ — CHỈ giống đực đổi: ein → einen. Cái/trung giữ nguyên.',
+  vi:'Tôi có {obj}.',
+  parts:[{fix:'Ich habe'},{key:'obj',opts:[['einen Bruder','một anh/em trai'],['eine Schwester','một chị/em gái'],['ein Kind','một đứa con'],['einen Hund','một con chó'],['eine Wohnung','một căn hộ'],['ein Auto','một chiếc ô tô']]},{fix:'.'}]},
+
+ {tag:'K5', title:'Muốn làm gì — Modalverb (Satzklammer)', pattern:'Ich möchte ___ ___.', end:'',
+  note:'Satzklammer: "möchte" ở vị trí 2, Infinitiv bị đẩy ra CUỐI câu.',
+  vi:'Tôi muốn {verb} {obj}.',
+  parts:[{fix:'Ich möchte'},{key:'obj',opts:[['einen Kaffee','một cà phê'],['einen Tee','một trà'],['eine Pizza','một pizza'],['ein Buch','một quyển sách'],['Deutsch','tiếng Đức'],['Musik','nhạc']]},
+    {key:'verb',opts:[['trinken','uống'],['essen','ăn'],['lesen','đọc'],['lernen','học'],['hören','nghe'],['kaufen','mua']]},{fix:'.'}]},
+
+ {tag:'K7', title:'Sở thích — gern', pattern:'Ich ___ gern ___.', end:'',
+  note:'"gern" đứng sau động từ → diễn tả "thích làm gì".',
+  vi:'Tôi thích {verb} {obj}.',
+  parts:[{fix:'Ich'},{key:'verb',opts:[['spiele','chơi'],['höre','nghe'],['lese','đọc'],['mache','tập/làm'],['koche','nấu']]},
+    {fix:'gern'},{key:'obj',opts:[['Fußball','bóng đá'],['Tennis','tennis'],['Musik','nhạc'],['Yoga','yoga'],['Bücher','sách']]},{fix:'.'}]},
+
+ {tag:'K9', title:'Vị trí đồ vật — Wo? + Dativ', pattern:'___ ist ___ ___.', end:'',
+  note:'Câu hỏi Wo? → Wechselpräposition + Dativ (dem cho đực/trung, der cho cái).',
+  vi:'{thing} ở {prep} {place}.',
+  parts:[{key:'thing',opts:[['Das Buch','Quyển sách'],['Die Jacke','Cái áo khoác'],['Der Schlüssel','Chìa khóa']]},
+    {fix:'ist'},{key:'prep',opts:[['auf','trên'],['unter','dưới'],['neben','cạnh'],['in','trong'],['vor','trước'],['hinter','sau']]},
+    {key:'place',opts:[['dem Tisch','cái bàn'],['dem Bett','cái giường'],['dem Schrank','cái tủ'],['der Tür','cửa']]},{fix:'.'}]},
+
+ {tag:'K5', title:'Thói quen + giờ — động từ tách', pattern:'Ich stehe um ___ Uhr auf.', end:'',
+  note:'Trennbares Verb: "stehe … auf" — tiền tố "auf" tách ra cuối câu.',
+  vi:'Tôi thức dậy lúc {zeit} giờ.',
+  parts:[{fix:'Ich stehe um'},{key:'zeit',opts:[['sechs','6'],['sieben','7'],['acht','8'],['neun','9']]},{fix:'Uhr auf.'}]},
+
+ {tag:'K1', title:'Đặt câu hỏi — W-Frage', pattern:'___ ___ du?', end:'',
+  note:'W-Frage: từ hỏi + động từ (vị trí 2) + chủ ngữ.',
+  vi:'{w} bạn {verb}?',
+  parts:[{key:'w',opts:[['Woher','Từ đâu'],['Wo','Ở đâu'],['Wie','Như thế nào'],['Was','Cái gì'],['Wann','Khi nào']]},
+    {key:'verb',opts:[['kommst','đến'],['wohnst','sống'],['heißt','tên là'],['machst','làm']]},{fix:'du?'}]}
+];
+
+const buildList=document.getElementById('buildList');
+templates.forEach((t,ti)=>{
+  const sel={};
+  const box=document.createElement('div');box.className='build';
+  let slotsHTML='';
+  t.parts.forEach((p,pi)=>{
+    if(p.fix){slotsHTML+=`<span class="fixed">${p.fix==='.'?'':p.fix}</span>`;}
+    else{
+      sel[p.key]=p.opts[0];
+      let o=p.opts.map((op,oi)=>`<option value="${oi}">${op[0]}</option>`).join('');
+      slotsHTML+=`<select data-t="${ti}" data-k="${p.key}">${o}</select>`;
+    }
+  });
+  box.innerHTML=`<div class="bh"><span class="tag">${t.tag}</span><h3>${t.title}</h3></div>
+    <div class="pat">Form: ${t.pattern}</div>
+    <div class="slots">${slotsHTML}</div>
+    <div class="output"><span class="ic">🗣️</span><div><div class="de" id="out-${ti}"></div><div class="vi" id="outvi-${ti}"></div></div></div>
+    <div class="hint"><b>Ghi nhớ:</b> ${t.note}</div>`;
+  buildList.appendChild(box);
+  box._sel=sel;
+});
+
+function assemble(ti){
+  const t=templates[ti];
+  const box=buildList.children[ti];const sel=box._sel;
+  let de=[];
+  t.parts.forEach(p=>{
+    if(p.fix){if(p.fix!=='.')de.push(p.fix);}
+    else de.push(sel[p.key][0]);
+  });
+  // join then fix the period spacing
+  let s=de.join(' ').replace(/\s+\./g,'.').replace(/\s+\?/g,'?');
+  if(!/[.?]$/.test(s))s+='.';
+  document.getElementById('out-'+ti).textContent=s;
+  let vi=t.vi;
+  Object.keys(sel).forEach(k=>{vi=vi.replace('{'+k+'}',sel[k][1]);});
+  document.getElementById('outvi-'+ti).textContent=vi;
+}
+document.querySelectorAll('.build select').forEach(s=>{
+  s.addEventListener('change',e=>{
+    const ti=+e.target.dataset.t, k=e.target.dataset.k;
+    buildList.children[ti]._sel[k]=templates[ti].parts.find(p=>p.key===k).opts[+e.target.value];
+    assemble(ti);
+  });
+});
+templates.forEach((t,ti)=>assemble(ti));
+</script>
+</body>
+</html>
