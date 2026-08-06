@@ -25,9 +25,19 @@
     border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:14.5px}
   .principle b{color:var(--v)}
 
-  /* nav */
-  nav.tabs{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
-    padding:12px;margin:26px 0 22px;background:rgba(15,18,38,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px}
+  /* nav — menu thu gọn */
+  .menu-bar{position:sticky;top:0;z-index:60;margin:26px 0 22px;display:flex;flex-direction:column;align-items:center}
+  .menu-toggle{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;justify-content:space-between;
+    background:rgba(15,18,38,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;
+    color:var(--ink);font-size:14px;font-weight:700;padding:12px 18px;cursor:pointer;transition:.18s}
+  .menu-toggle:hover{border-color:#5560b5}
+  .menu-toggle .mt-ico{font-size:16px}
+  .menu-toggle .mt-label{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .menu-toggle .mt-caret{transition:transform .2s;opacity:.7}
+  .menu-bar.open .mt-caret{transform:rotate(180deg)}
+  nav.tabs{display:none;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;
+    padding:12px;margin-top:8px;background:rgba(15,18,38,.95);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px}
+  .menu-bar.open nav.tabs{display:flex}
   nav.tabs button{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:13.5px;font-weight:600;
     padding:8px 14px;border-radius:999px;cursor:pointer;transition:.18s}
   nav.tabs button:hover{color:var(--ink);border-color:#5560b5}
@@ -278,6 +288,12 @@
     </div>
   </header>
 
+  <div class="menu-bar" id="menuBar">
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Mở/đóng menu">
+    <span class="mt-ico">☰</span>
+    <span class="mt-label" id="menuLabel">Menu</span>
+    <span class="mt-caret">▾</span>
+  </button>
   <nav class="tabs">
     <button class="active" data-tab="flow">🧩 7 nhóm ngữ pháp</button>
     <button data-tab="topics">📖 12 Kapitel (sách)</button>
@@ -296,6 +312,7 @@
     <button data-tab="quiz">🎴 Tự kiểm tra</button>
     <button data-tab="itde">💻 IT-Deutsch (chuyên ngành)</button>
   </nav>
+  </div>
 
   <!-- ============ FLOW ============ -->
   <section class="panel show" id="flow">
@@ -1453,6 +1470,22 @@ days.forEach(d=>{
   dayList.appendChild(el);
 });
 
+/* ---------- MENU THU GỌN ---------- */
+const menuBar=document.getElementById('menuBar');
+const menuToggle=document.getElementById('menuToggle');
+const menuLabel=document.getElementById('menuLabel');
+function setMenu(open){
+  menuBar.classList.toggle('open',open);
+  menuToggle.setAttribute('aria-expanded',open?'true':'false');
+}
+/* nhãn ban đầu = tab đang active */
+(function(){const a=document.querySelector('nav.tabs button.active');if(a)menuLabel.textContent=a.textContent.trim();})();
+menuToggle.addEventListener('click',e=>{e.stopPropagation();setMenu(!menuBar.classList.contains('open'));});
+/* bấm ra ngoài để đóng */
+document.addEventListener('click',e=>{if(!menuBar.contains(e.target))setMenu(false);});
+/* phím Esc để đóng */
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+
 /* ---------- TABS ---------- */
 document.querySelectorAll('nav.tabs button').forEach(b=>{
   b.addEventListener('click',()=>{
@@ -1460,6 +1493,8 @@ document.querySelectorAll('nav.tabs button').forEach(b=>{
     document.querySelectorAll('section.panel').forEach(x=>x.classList.remove('show'));
     b.classList.add('active');
     document.getElementById(b.dataset.tab).classList.add('show');
+    menuLabel.textContent=b.textContent.trim();
+    setMenu(false);
     window.scrollTo({top:0,behavior:'smooth'});
   });
 });
